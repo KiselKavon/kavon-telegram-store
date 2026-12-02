@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAVON STORE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050505;color:#fff;font-family:Arial,sans-serif;padding-bottom:85px}
+header{padding:24px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #222}
+.logo{font-size:27px;font-weight:900;letter-spacing:4px}
+main{padding:20px}
+.hero{background:#151515;padding:35px 22px;border-radius:12px;margin:12px 0 25px}
+.hero h1{font-size:38px;line-height:1.05;margin:0 0 12px}
+.hero p{color:#aaa;font-size:12px;letter-spacing:2px}
+h2{font-size:21px}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.product{background:#151515;border-radius:10px;padding:18px 12px;min-height:120px;display:flex;flex-direction:column;justify-content:end}
+.product strong{font-size:13px;letter-spacing:1px}
+.product span{font-size:11px;color:#999;margin-top:7px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#101010;border-top:1px solid #292929;display:grid;grid-template-columns:repeat(5,1fr);padding:12px 3px calc(12px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;color:#888;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px}
+nav button b{font-size:19px;font-weight:400}
+nav button.active{color:#fff}
+.page{display:none}
+.page.active{display:block}
+.empty{color:#999;padding:25px 0}
+</style>
+</head>
+<body>
+<header><div class="logo">KAVON</div><div>STORE</div></header>
+<main>
+<section id="home" class="page active">
+<div class="hero">
+<h1>NO LIMITS.<br>ONE STYLE.</h1>
+<p>FIRST COLLECTION · SUMMER 2027</p>
+</div>
+<h2>COMING SOON</h2>
+<p class="empty">Новая коллекция KAVON уже готовится.</p>
+</section>
+<section id="catalog" class="page">
+<h2>КАТАЛОГ</h2>
+<div class="products">
+<div class="product"><strong>OVERSIZED T-SHIRT</strong><span>Coming Summer 2027</span></div>
+<div class="product"><strong>BLACK HOODIE</strong><span>Coming Summer 2027</span></div>
+<div class="product"><strong>BAGGY SHORTS</strong><span>Coming Summer 2027</span></div>
+<div class="product"><strong>SOCKS</strong><span>Coming Summer 2027</span></div>
+<div class="product"><strong>CROSSBODY BAG</strong><span>Coming Summer 2027</span></div>
+</div>
+</section>
+<section id="favorites" class="page">
+<h2>ИЗБРАННОЕ</h2>
+<p class="empty">Здесь будут сохранённые товары.</p>
+</section>
+<section id="cart" class="page">
+<h2>КОРЗИНА</h2>
+<p class="empty">Пока здесь пусто.</p>
+</section>
+<section id="profile" class="page">
+<h2>ПРОФИЛЬ</h2>
+<p class="empty">Профиль покупателя KAVON.</p>
+</section>
+</main>
+<nav>
+<button class="active" onclick="showPage('home',this)"><b>⌂</b>Главная</button>
+<button onclick="showPage('catalog',this)"><b>▦</b>Каталог</button>
+<button onclick="showPage('favorites',this)"><b>♡</b>Избранное</button>
+<button onclick="showPage('cart',this)"><b>♧</b>Корзина</button>
+<button onclick="showPage('profile',this)"><b>♙</b>Профиль</button>
+</nav>
+<script>
+function showPage(id,button){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
