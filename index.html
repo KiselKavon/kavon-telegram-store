@@ -7,35 +7,78 @@
 <meta name="color-scheme" content="dark light">
 <title>KAVON STORE</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script>document.documentElement.className+=' js';try{var t=localStorage.getItem('kavon_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>
+document.documentElement.className+=' js';
+try{
+  var t=localStorage.getItem('kavon_theme');
+  if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;
+}catch(e){}
+</script>
 <style>
-:root{--bg:#000;--text:#f5f5f5;--muted:#858585;--line:#222;--panel:#0b0b0b;--visual:#151515;--nav-bg:rgba(0,0,0,.94);--button-bg:#f5f5f5;--button-text:#000;--nav-h:64px;--ease:cubic-bezier(.2,.8,.2,1);--safe-top:calc(max(env(safe-area-inset-top,0px),var(--tg-safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,0px));--safe-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--tg-safe-area-inset-bottom,0px)) + var(--tg-content-safe-area-inset-bottom,0px))}
-html[data-theme="light"]{--bg:#f4f4f4;--text:#111;--muted:#777;--line:#dedede;--panel:#fff;--visual:#e9e9e9;--nav-bg:rgba(255,255,255,.94);--button-bg:#111;--button-text:#fff;color-scheme:light}
+:root{
+--bg:#000;--text:#f5f5f5;--muted:#858585;--line:#222;
+--panel:#0b0b0b;--visual:#151515;--nav-bg:rgba(0,0,0,.94);
+--button-bg:#f5f5f5;--button-text:#000;--nav-h:64px;
+--ease:cubic-bezier(.2,.8,.2,1);
+--safe-top:calc(max(env(safe-area-inset-top,0px),var(--tg-safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,0px));
+--safe-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--tg-safe-area-inset-bottom,0px)) + var(--tg-content-safe-area-inset-bottom,0px))
+}
+html[data-theme="light"]{
+--bg:#fff;--text:#111;--muted:#777;--line:#e5e5e5;
+--panel:#fff;--visual:#f5f5f5;--nav-bg:rgba(255,255,255,.96);
+--button-bg:#111;--button-text:#fff;color-scheme:light
+}
 *{box-sizing:border-box}
 html{color-scheme:dark;background:var(--bg);-webkit-text-size-adjust:100%;overscroll-behavior:none;transition:background .3s}
-body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;min-height:100vh;min-height:100dvh;padding-bottom:calc(var(--nav-h) + var(--safe-bottom) + 12px);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;transition:background .3s,color .3s}
-button{font-family:inherit;touch-action:manipulation;cursor:pointer;transition:transform .18s var(--ease),opacity .18s,background-color .2s,color .2s,border-color .2s}
-button:active{transform:scale(.96);opacity:.82}
-header{position:sticky;top:0;z-index:20;padding:calc(var(--safe-top) + 14px) 20px 14px;display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-bottom:1px solid var(--line);transition:background .3s,border-color .3s}
-.brand{height:28px;display:flex;align-items:center}
-.brand img{height:28px;width:auto;display:block}
+body{
+margin:0;background:var(--bg);color:var(--text);
+font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+min-height:100vh;min-height:100dvh;
+padding-bottom:calc(var(--nav-h) + var(--safe-bottom) + 12px);
+-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+transition:background .3s,color .3s
+}
+button{font-family:inherit;touch-action:manipulation;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .2s var(--ease),filter .2s,background-color .2s,color .2s,border-color .2s}
+button:active{transform:scale(.96);filter:brightness(.86);transition-duration:.08s}
+header{
+position:sticky;top:0;z-index:20;
+padding:calc(var(--safe-top) + 14px) 20px 14px;
+display:flex;justify-content:space-between;align-items:center;
+background:var(--bg);border-bottom:1px solid var(--line);
+transition:background .3s,border-color .3s
+}
+.brand{height:28px;display:flex;align-items:center;background:var(--bg)}
+.brand img{height:28px;width:auto;display:block;background:var(--bg)}
 .store{font-size:12px;letter-spacing:.32em;margin-right:-.32em;color:var(--muted);font-weight:600}
 .logo-fallback{display:none;font-weight:900;letter-spacing:.2em}
 .no-logo img{display:none}
 .no-logo .logo-fallback{display:block}
 .logo-box img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+html[data-theme="light"] header{background:#fff}
+html[data-theme="light"] .brand,
+html[data-theme="light"] .hero-logo{background:#fff}
+html[data-theme="light"] .brand img,
+html[data-theme="light"] .hero-logo img{
+background:#fff;
+mix-blend-mode:multiply
+}
+html[data-theme="light"] .logo-fallback{color:#111}
 main{padding:0 20px 20px}
 .page{display:none;padding-top:22px}
 .page.active{display:block;animation:fadeIn .28s var(--ease)}
 #home{padding-top:0}
-.hero{min-height:55vh;min-height:55dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:45px 0 35px;border-bottom:1px solid var(--line)}
+.hero{
+min-height:55vh;min-height:55dvh;
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+text-align:center;padding:45px 0 35px;border-bottom:1px solid var(--line)
+}
 .js .hero{opacity:0;transition:opacity .9s ease}
 .js .hero.ready{opacity:1}
 .hero.ready>*{animation:rise .8s var(--ease) backwards}
 .hero.ready>:nth-child(2){animation-delay:.12s}
 .hero.ready>:nth-child(3){animation-delay:.24s}
-.hero-logo{width:min(74vw,320px);display:flex;justify-content:center}
-.hero-logo img{width:100%;height:auto;display:block}
+.hero-logo{width:min(74vw,320px);display:flex;justify-content:center;background:var(--bg)}
+.hero-logo img{width:100%;height:auto;display:block;background:var(--bg)}
 .hero-logo .logo-fallback{font-size:34px}
 .hero h1{margin:34px 0 0;font-size:clamp(25px,7vw,36px);line-height:1.12;font-weight:800;letter-spacing:.04em}
 .hero-meta{margin:20px 0 0;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--muted);letter-spacing:.13em}
@@ -50,10 +93,10 @@ h2{margin:0 0 20px;font-size:21px;letter-spacing:.06em}
 .section-note{margin:-10px 0 20px;color:var(--muted);font-size:12px;line-height:1.5}
 .empty{color:var(--muted);line-height:1.7;font-size:13px}
 .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.product{position:relative;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .25s,transform .25s var(--ease),background .3s}
-.product:active{transform:scale(.97)}
+.product{position:relative;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .25s,transform .25s var(--ease),filter .2s,background .3s}
+.product:active{transform:scale(.97);filter:brightness(.92)}
 .product-open{width:100%;padding:0;background:none;border:0;color:inherit;text-align:left}
-.product-open:active{transform:none;opacity:1}
+.product-open:active{transform:none;filter:none}
 .product-visual{aspect-ratio:4/4.7;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,var(--visual),var(--panel));border-bottom:1px solid var(--line);padding:15px}
 .visual-mark{font-size:clamp(25px,8vw,42px);font-weight:900;letter-spacing:-.08em;color:var(--muted);text-align:center;opacity:.5}
 .visual-mark.small{font-size:25px;letter-spacing:.12em}
@@ -62,9 +105,9 @@ h2{margin:0 0 20px;font-size:21px;letter-spacing:.06em}
 .product-price{display:block;margin-top:8px;font-size:12px;color:var(--text)}
 .product-status{display:block;margin-top:6px;font-size:10px;color:var(--muted)}
 .heart{position:absolute;right:9px;top:9px;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;color:var(--text);background:var(--panel);font-size:18px;z-index:2}
-.heart:active{transform:scale(.86)}
+.heart:active{transform:scale(.84)}
 .heart.active{color:#e44;border-color:#e44}
-.heart.pop,.size-btn.pop{animation:pop .38s var(--ease)}
+.heart.pop,.size-btn.pop,.action-btn.done{animation:pop .38s var(--ease)}
 .detail-back{background:none;border:0;color:var(--muted);padding:0 0 20px;font-size:12px;letter-spacing:.05em}
 .detail-visual{width:100%;aspect-ratio:1/1;background:linear-gradient(145deg,var(--visual),var(--panel));border:1px solid var(--line);border-radius:14px;display:flex;justify-content:center;align-items:center;margin-bottom:22px}
 .detail-visual .visual-mark{font-size:75px}
@@ -88,9 +131,9 @@ h2{margin:0 0 20px;font-size:21px;letter-spacing:.06em}
 .coming-note{margin-top:15px;font-size:11px;color:var(--muted);line-height:1.7}
 .notice{padding:13px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:9px;font-size:11px;line-height:1.6;margin-top:18px}
 .favorite-list,.cart-list{display:grid;gap:12px}
-.list-item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);background:var(--panel);border-radius:11px;transition:background .25s,border-color .25s,transform .2s var(--ease)}
-.cart-item-clickable{cursor:pointer}
-.cart-item-clickable:active{transform:scale(.985)}
+.list-item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);background:var(--panel);border-radius:11px;transition:background .25s,border-color .25s,transform .2s var(--ease),filter .2s}
+.cart-item-clickable{cursor:pointer;-webkit-user-select:none;user-select:none}
+.cart-item-clickable:active{transform:scale(.985);filter:brightness(.92)}
 .mini-visual{width:65px;height:72px;flex-shrink:0;background:var(--visual);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:21px;font-weight:900}
 .list-info{flex:1;min-width:0}
 .list-info strong{font-size:11px;letter-spacing:.04em}
@@ -113,16 +156,23 @@ h2{margin:0 0 20px;font-size:21px;letter-spacing:.06em}
 .theme-option.selected{border-color:var(--text);box-shadow:inset 0 0 0 1px var(--text)}
 .theme-preview{display:block;width:100%;height:28px;border-radius:5px;margin-bottom:9px;border:1px solid var(--line)}
 .theme-preview.dark{background:#000}
-.theme-preview.light{background:#f4f4f4}
+.theme-preview.light{background:#fff}
 .settings-panel{display:none;margin-top:15px;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 .settings-panel.open{display:block;animation:rise .3s var(--ease)}
 .settings-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}
 .settings-row:last-child{border-bottom:0}
 .settings-row span{color:var(--muted)}
 .settings-button{margin-top:18px}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--nav-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:10px 3px calc(10px + var(--safe-bottom));transition:background .3s,border-color .3s}
+nav{
+position:fixed;bottom:0;left:0;right:0;z-index:20;
+background:var(--nav-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+border-top:1px solid var(--line);display:grid;
+grid-template-columns:repeat(5,minmax(0,1fr));
+padding:10px 3px calc(10px + var(--safe-bottom));
+transition:background .3s,border-color .3s
+}
 nav button{background:none;border:0;color:var(--muted);white-space:nowrap;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:2px 0}
-nav button:active{transform:scale(.9)}
+nav button:active{transform:scale(.9);filter:none;opacity:.7}
 nav button b{font-size:19px;font-weight:400;transition:transform .3s var(--ease)}
 nav button.active{color:var(--text)}
 nav button.active b{transform:translateY(-1px) scale(1.1)}
@@ -135,13 +185,12 @@ nav button:focus-visible,.link-btn:focus-visible,.action-btn:focus-visible,.size
 @keyframes toastIn{from{opacity:0;transform:translateY(15px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes toastOut{to{opacity:0;transform:translateY(10px)}}
 @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
-@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.4)}100%{transform:scale(1)}}
+@keyframes bump{0%{scale:1}40%{scale:1.4}100%{scale:1}}
 @media(hover:hover){.product:hover{transform:translateY(-3px)}}
 @media(min-width:650px){main{max-width:760px;margin:0 auto}.products{grid-template-columns:repeat(3,minmax(0,1fr))}nav{left:50%;right:auto;width:min(100%,760px);transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-
 <body>
 <header>
   <div class="brand logo-box">
@@ -152,99 +201,97 @@ nav button:focus-visible,.link-btn:focus-visible,.action-btn:focus-visible,.size
 </header>
 
 <main>
-  <section id="home" class="page active">
-    <div class="hero">
-      <div class="hero-logo logo-box">
-        <img src="kavon.PNG" alt="KAVON" decoding="async" draggable="false" onerror="this.parentNode.classList.add('no-logo')">
-        <span class="logo-fallback">KAVON</span>
-      </div>
-      <h1>NO LIMITS.<br>ONE STYLE.</h1>
-      <div class="hero-meta">
-        <span>UNISEX STREETWEAR</span>
-        <span>FIRST DROP / 001</span>
-        <span>FIRST COLLECTION · SUMMER 2027</span>
-      </div>
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="hero-logo logo-box">
+      <img src="kavon.PNG" alt="KAVON" decoding="async" draggable="false" onerror="this.parentNode.classList.add('no-logo')">
+      <span class="logo-fallback">KAVON</span>
+    </div>
+    <h1>NO LIMITS.<br>ONE STYLE.</h1>
+    <div class="hero-meta">
+      <span>UNISEX STREETWEAR</span>
+      <span>FIRST DROP / 001</span>
+      <span>FIRST COLLECTION · SUMMER 2027</span>
+    </div>
+  </div>
+  <div class="home-drop">
+    <div class="drop-label">FIRST COLLECTION / 001</div>
+    <div class="drop-title">ПЯТЬ ПРЕДМЕТОВ.<br>ОДИН СТИЛЬ.</div>
+    <p class="home-description">
+      Пять предметов первой коллекции KAVON.
+      Каталог уже доступен для ознакомления.
+      Продажи откроются ближе к запуску.
+    </p>
+  </div>
+  <div class="home-info">
+    <h2>ABOUT KAVON</h2>
+    <p>
+      KAVON — независимый streetwear-проект.
+      Мы создаём одежду с акцентом на минимализм,
+      детали и индивидуальность. Это только начало.
+    </p>
+  </div>
+</section>
+
+<section id="catalog" class="page">
+  <h2>КАТАЛОГ</h2>
+  <p class="section-note">FIRST COLLECTION · SUMMER 2027</p>
+  <div class="products" id="productGrid"></div>
+  <p class="coming-note">Все модели представлены для предварительного ознакомления. Цены ориентировочные.</p>
+</section>
+
+<section id="favorites" class="page">
+  <h2>ИЗБРАННОЕ</h2>
+  <div id="favoriteList"></div>
+</section>
+
+<section id="cart" class="page">
+  <h2>КОРЗИНА</h2>
+  <div id="cartList"></div>
+</section>
+
+<section id="profile" class="page">
+  <h2>ПРОФИЛЬ</h2>
+  <div class="profile-card">
+    <div class="profile-logo">KAVON</div>
+    <p class="profile-text">
+      INDEPENDENT STREETWEAR BRAND<br>
+      UNISEX STREETWEAR<br><br>
+      FIRST COLLECTION · SUMMER 2027<br><br>
+      NO LIMITS. ONE STYLE.
+    </p>
+    <p class="profile-text" id="telegramUser">Добро пожаловать в KAVON STORE.</p>
+
+    <div class="profile-divider"></div>
+    <div class="profile-section-title">ОФОРМЛЕНИЕ ПРИЛОЖЕНИЯ</div>
+
+    <div class="theme-options">
+      <button class="theme-option" id="darkThemeBtn" onclick="setTheme('dark')">
+        <span class="theme-preview dark"></span>
+        ЧЁРНАЯ ТЕМА
+      </button>
+      <button class="theme-option" id="lightThemeBtn" onclick="setTheme('light')">
+        <span class="theme-preview light"></span>
+        БЕЛАЯ ТЕМА
+      </button>
     </div>
 
-    <div class="home-drop">
-      <div class="drop-label">FIRST COLLECTION / 001</div>
-      <div class="drop-title">ПЯТЬ ПРЕДМЕТОВ.<br>ОДИН СТИЛЬ.</div>
-      <p class="home-description">
-        Пять предметов первой коллекции KAVON.
-        Каталог уже доступен для ознакомления.
-        Продажи откроются ближе к запуску.
-      </p>
+    <button class="secondary-btn settings-button" onclick="toggleSettings()">⚙ НАСТРОЙКИ</button>
+
+    <div class="settings-panel" id="settingsPanel">
+      <div class="profile-section-title">НАСТРОЙКИ</div>
+      <div class="settings-row"><strong>Текущая тема</strong><span id="currentThemeLabel">Чёрная</span></div>
+      <div class="settings-row"><strong>Версия приложения</strong><span>1.1</span></div>
+      <div class="settings-row"><strong>Статус магазина</strong><span>Скоро запуск</span></div>
+      <button class="link-btn" style="margin-top:14px" onclick="setTheme('dark')">СБРОСИТЬ ОФОРМЛЕНИЕ</button>
     </div>
+  </div>
+</section>
 
-    <div class="home-info">
-      <h2>ABOUT KAVON</h2>
-      <p>
-        KAVON — независимый streetwear-проект.
-        Мы создаём одежду с акцентом на минимализм,
-        детали и индивидуальность. Это только начало.
-      </p>
-    </div>
-  </section>
-
-  <section id="catalog" class="page">
-    <h2>КАТАЛОГ</h2>
-    <p class="section-note">FIRST COLLECTION · SUMMER 2027</p>
-    <div class="products" id="productGrid"></div>
-    <p class="coming-note">Все модели представлены для предварительного ознакомления. Цены ориентировочные.</p>
-  </section>
-
-  <section id="favorites" class="page">
-    <h2>ИЗБРАННОЕ</h2>
-    <div id="favoriteList"></div>
-  </section>
-
-  <section id="cart" class="page">
-    <h2>КОРЗИНА</h2>
-    <div id="cartList"></div>
-  </section>
-
-  <section id="profile" class="page">
-    <h2>ПРОФИЛЬ</h2>
-    <div class="profile-card">
-      <div class="profile-logo">KAVON</div>
-      <p class="profile-text">
-        INDEPENDENT STREETWEAR BRAND<br>
-        UNISEX STREETWEAR<br><br>
-        FIRST COLLECTION · SUMMER 2027<br><br>
-        NO LIMITS. ONE STYLE.
-      </p>
-      <p class="profile-text" id="telegramUser">Добро пожаловать в KAVON STORE.</p>
-
-      <div class="profile-divider"></div>
-      <div class="profile-section-title">ОФОРМЛЕНИЕ ПРИЛОЖЕНИЯ</div>
-
-      <div class="theme-options">
-        <button class="theme-option" id="darkThemeBtn" onclick="setTheme('dark')">
-          <span class="theme-preview dark"></span>
-          ЧЁРНАЯ ТЕМА
-        </button>
-        <button class="theme-option" id="lightThemeBtn" onclick="setTheme('light')">
-          <span class="theme-preview light"></span>
-          БЕЛАЯ ТЕМА
-        </button>
-      </div>
-
-      <button class="secondary-btn settings-button" onclick="toggleSettings()">⚙ НАСТРОЙКИ</button>
-
-      <div class="settings-panel" id="settingsPanel">
-        <div class="profile-section-title">НАСТРОЙКИ</div>
-        <div class="settings-row"><strong>Текущая тема</strong><span id="currentThemeLabel">Чёрная</span></div>
-        <div class="settings-row"><strong>Версия приложения</strong><span>1.1</span></div>
-        <div class="settings-row"><strong>Статус магазина</strong><span>Скоро запуск</span></div>
-        <button class="link-btn" style="margin-top:14px" onclick="setTheme('dark')">СБРОСИТЬ ОФОРМЛЕНИЕ</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="detail" class="page">
-    <button class="detail-back" type="button" onclick="backFromDetail()">← НАЗАД</button>
-    <div id="detailContent"></div>
-  </section>
+<section id="detail" class="page">
+  <button class="detail-back" type="button" onclick="backFromDetail()">← НАЗАД</button>
+  <div id="detailContent"></div>
+</section>
 </main>
 
 <nav>
@@ -265,12 +312,17 @@ if(tg){
   try{tg.BackButton.onClick(backFromDetail);}catch(e){}
 }
 
+/* Makes :active work on iOS for every element, not only buttons */
+document.addEventListener("touchstart",function(){},{passive:true});
+
+const MAX_QTY=9;
+
 const products=[
-  {id:"tee",name:"OVERSIZED T-SHIRT",mark:"K",price:"2 490–2 990 ₽",description:"Свободная футболка в минималистичном streetwear-стиле. Базовая модель первой коллекции KAVON с акцентом на комфорт и универсальность.",sizes:["XS","S","M","L","XL"],colors:"Чёрный, светло-серый",material:"Хлопок (планируемый состав)",fit:"Oversized",category:"Футболка"},
-  {id:"hoodie",name:"BLACK HOODIE",mark:"KV",price:"4 990–5 990 ₽",description:"Чёрная кофта свободного кроя. Минималистичный дизайн, универсальный силуэт и возможность сочетать с остальными предметами коллекции.",sizes:["XS","S","M","L","XL"],colors:"Чёрный",material:"Хлопок с добавлением полиэстера (планируемый состав)",fit:"Oversized",category:"Худи / кофта"},
-  {id:"shorts",name:"BAGGY SHORTS",mark:"01",price:"2 990–3 490 ₽",description:"Широкие удлинённые шорты baggy в графитовом цвете. Свободный силуэт для повседневных образов.",sizes:["XS","S","M","L","XL"],colors:"Графитовый",material:"Хлопковый трикотаж (планируемый состав)",fit:"Baggy",category:"Шорты"},
-  {id:"socks",name:"SOCKS",mark:"K.",price:"590–790 ₽",description:"Минималистичные носки для повседневного использования. Базовый аксессуар первой коллекции KAVON.",sizes:["35–38","39–42","43–46"],colors:"Белый, чёрный",material:"Хлопок с эластаном (планируемый состав)",fit:"Универсальная посадка",category:"Носки"},
-  {id:"bag",name:"CROSSBODY BAG",mark:"K",price:"1 990–2 490 ₽",description:"Компактная сумка через плечо. Практичный аксессуар в минималистичном стиле KAVON.",sizes:["ONE SIZE"],colors:"Чёрный, серый",material:"Синтетическая ткань (планируемый материал)",fit:"Регулируемый ремень",category:"Сумка"}
+{id:"tee",name:"OVERSIZED T-SHIRT",mark:"K",price:"2 490–2 990 ₽",description:"Свободная футболка в минималистичном streetwear-стиле. Базовая модель первой коллекции KAVON с акцентом на комфорт и универсальность.",sizes:["XS","S","M","L","XL"],colors:"Чёрный, светло-серый",material:"Хлопок (планируемый состав)",fit:"Oversized",category:"Футболка"},
+{id:"hoodie",name:"BLACK HOODIE",mark:"KV",price:"4 990–5 990 ₽",description:"Чёрная кофта свободного кроя. Минималистичный дизайн, универсальный силуэт и возможность сочетать с остальными предметами коллекции.",sizes:["XS","S","M","L","XL"],colors:"Чёрный",material:"Хлопок с добавлением полиэстера (планируемый состав)",fit:"Oversized",category:"Худи / кофта"},
+{id:"shorts",name:"BAGGY SHORTS",mark:"01",price:"2 990–3 490 ₽",description:"Широкие удлинённые шорты baggy в графитовом цвете. Свободный силуэт для повседневных образов.",sizes:["XS","S","M","L","XL"],colors:"Графитовый",material:"Хлопковый трикотаж (планируемый состав)",fit:"Baggy",category:"Шорты"},
+{id:"socks",name:"SOCKS",mark:"K.",price:"590–790 ₽",description:"Минималистичные носки для повседневного использования. Базовый аксессуар первой коллекции KAVON.",sizes:["35–38","39–42","43–46"],colors:"Белый, чёрный",material:"Хлопок с эластаном (планируемый состав)",fit:"Универсальная посадка",category:"Носки"},
+{id:"bag",name:"CROSSBODY BAG",mark:"K",price:"1 990–2 490 ₽",description:"Компактная сумка через плечо. Практичный аксессуар в минималистичном стиле KAVON.",sizes:["ONE SIZE"],colors:"Чёрный, серый",material:"Синтетическая ткань (планируемый материал)",fit:"Регулируемый ремень",category:"Сумка"}
 ];
 
 function loadData(key,fallback){
@@ -294,6 +346,10 @@ function haptic(){
   try{tg?.HapticFeedback?.selectionChanged();}catch(e){}
 }
 
+function hapticSuccess(){
+  try{tg?.HapticFeedback?.notificationOccurred("success");}catch(e){}
+}
+
 function getProduct(id){
   return products.find(p=>p.id===id);
 }
@@ -308,7 +364,7 @@ function setTheme(theme,silent){
   document.getElementById("lightThemeBtn").classList.toggle("selected",theme==="light");
   document.getElementById("currentThemeLabel").textContent=theme==="dark"?"Чёрная":"Белая";
 
-  const color=theme==="dark"?"#000000":"#f4f4f4";
+  const color=theme==="dark"?"#000000":"#ffffff";
   try{tg?.setHeaderColor(color);}catch(e){}
   try{tg?.setBackgroundColor(color);}catch(e){}
   try{tg?.setBottomBarColor(color);}catch(e){}
@@ -338,7 +394,6 @@ function showPage(id,button){
   if(!page)return;
 
   currentPage=id;
-
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active","enter"));
   page.classList.add("active","enter");
   setTimeout(()=>page.classList.remove("enter"),900);
@@ -455,15 +510,12 @@ function renderDetail(){
 
   document.getElementById("detailContent").innerHTML=`
     <div class="detail-visual"><div class="visual-mark">${p.mark}</div></div>
-
     <h1 class="detail-title">${p.name}</h1>
     <p class="detail-price">
       ${p.price}
       <span class="estimate">ПРЕДВАРИТЕЛЬНАЯ ЦЕНА</span>
     </p>
-
     <p class="detail-description">${p.description}</p>
-
     <span class="detail-label">ХАРАКТЕРИСТИКИ</span>
     <div class="specs">
       <div class="spec-row"><span>Категория</span><span>${p.category}</span></div>
@@ -471,17 +523,14 @@ function renderDetail(){
       <div class="spec-row"><span>Материал</span><span>${p.material}</span></div>
       <div class="spec-row"><span>Посадка</span><span>${p.fit}</span></div>
     </div>
-
     <span class="detail-label">ВЫБЕРИ РАЗМЕР</span>
     <div class="sizes">
       ${p.sizes.map(size=>`<button class="size-btn ${selectedSize===size?"selected":""} ${popKey==="size:"+size?"pop":""}" onclick="selectSize('${size}')">${size}</button>`).join("")}
     </div>
-
     <div class="detail-actions">
       <button class="action-btn" onclick="addToCart('${p.id}')">ДОБАВИТЬ В КОРЗИНУ</button>
       <button class="secondary-btn" onclick="toggleFavorite('${p.id}')">${favorites.includes(p.id)?"♥ В ИЗБРАННОМ":"♡ В ИЗБРАННОЕ"}</button>
     </div>
-
     <div class="notice">
       Корзина сохраняет выбранные модели и размеры.
       Оформление заказов и оплата пока недоступны.
@@ -512,13 +561,23 @@ function addToCart(id){
   const existing=cart.find(item=>item.id===id&&item.size===selectedSize);
 
   if(existing){
-    existing.quantity+=1;
+    existing.quantity=Math.min(MAX_QTY,existing.quantity+1);
   }else{
     cart.push({id:id,size:selectedSize,quantity:1});
   }
 
   saveData();
   showMessage("Товар добавлен в корзину.");
+
+  const btn=document.querySelector("#detailContent .action-btn");
+  if(btn){
+    btn.textContent="✓ ДОБАВЛЕНО";
+    btn.classList.add("done");
+    setTimeout(()=>{
+      btn.textContent="ДОБАВИТЬ В КОРЗИНУ";
+      btn.classList.remove("done");
+    },1300);
+  }
 
   const icon=document.querySelector('nav button[data-page="cart"] b');
   if(icon){
@@ -527,7 +586,7 @@ function addToCart(id){
     icon.classList.add("bump");
   }
 
-  haptic();
+  hapticSuccess();
 }
 
 function showMessage(message){
@@ -536,6 +595,7 @@ function showMessage(message){
 
   const toast=document.createElement("div");
   toast.id="storeToast";
+  toast.setAttribute("role","status");
   toast.textContent=message;
   document.body.appendChild(toast);
 
@@ -545,7 +605,6 @@ function showMessage(message){
 
 function renderCart(){
   const container=document.getElementById("cartList");
-
   cart=cart.filter(item=>item&&getProduct(item.id)&&item.quantity>0);
 
   if(!cart.length){
@@ -563,19 +622,15 @@ function renderCart(){
             aria-label="Открыть ${p.name}"
             onclick="openProduct('${p.id}','cart')"
             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProduct('${p.id}','cart')}">
-
             <div class="mini-visual">${p.mark}</div>
-
             <div class="list-info">
               <strong>${p.name}</strong>
               <small>${p.price}<br>Размер: ${item.size}</small>
-
               <div class="quantity">
                 <button aria-label="Уменьшить количество" onclick="event.stopPropagation();changeQuantity(${index},-1)">−</button>
                 <span>${item.quantity}</span>
                 <button aria-label="Увеличить количество" onclick="event.stopPropagation();changeQuantity(${index},1)">+</button>
               </div>
-
               <button class="remove-btn" onclick="event.stopPropagation();removeCartItem(${index})">Удалить</button>
               <div class="remove-btn">Нажми, чтобы открыть товар →</div>
             </div>
@@ -583,7 +638,6 @@ function renderCart(){
         `;
       }).join("")}
     </div>
-
     <div class="cart-summary" style="--i:${cart.length}">
       <strong>ПРЕДВАРИТЕЛЬНЫЙ СПИСОК</strong>
       <p>
@@ -597,7 +651,7 @@ function renderCart(){
 
 function changeQuantity(index,delta){
   if(!cart[index])return;
-  cart[index].quantity+=delta;
+  cart[index].quantity=Math.min(MAX_QTY,cart[index].quantity+delta);
   if(cart[index].quantity<=0)cart.splice(index,1);
   saveData();
   renderCart();
