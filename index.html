@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -8,486 +7,111 @@
 <meta name="color-scheme" content="dark">
 <title>KAVON STORE</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
+<script>document.documentElement.className+=' js';</script>
 <style>
-:root{
-  --bg:#000;
-  --text:#f5f5f5;
-  --muted:#858585;
-  --line:#222;
-  --panel:#0b0b0b;
-  --nav-h:64px;
-  --safe-top:calc(env(safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px));
-  --safe-bottom:env(safe-area-inset-bottom,0px);
-}
+:root{--bg:#000;--text:#f5f5f5;--muted:#858585;--line:#222;--panel:#0b0b0b;--nav-h:64px;--safe-top:calc(max(env(safe-area-inset-top,0px),var(--tg-safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,0px));--safe-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--tg-safe-area-inset-bottom,0px)) + var(--tg-content-safe-area-inset-bottom,0px))}
 *{box-sizing:border-box}
-html{
-  background:var(--bg);
-  -webkit-text-size-adjust:100%;
-  overscroll-behavior:none;
-}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
-  min-height:100vh;
-  min-height:100dvh;
-  padding-bottom:calc(var(--nav-h) + var(--safe-bottom) + 12px);
-  -webkit-font-smoothing:antialiased;
-  -webkit-tap-highlight-color:transparent;
-}
+html{background:var(--bg);-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;min-height:100vh;min-height:100dvh;padding-bottom:calc(var(--nav-h) + var(--safe-bottom) + 12px);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 button{font-family:inherit;touch-action:manipulation;cursor:pointer}
 button:active{transform:scale(.97)}
-header{
-  position:sticky;
-  top:0;
-  z-index:20;
-  padding:calc(var(--safe-top) + 14px) 20px 14px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  background:#000;
-  border-bottom:1px solid var(--line);
-}
+header{position:sticky;top:0;z-index:20;padding:calc(var(--safe-top) + 14px) 20px 14px;display:flex;justify-content:space-between;align-items:center;background:#000;border-bottom:1px solid var(--line)}
 .brand{height:28px;display:flex;align-items:center}
 .brand img{height:28px;width:auto;display:block}
-.store{
-  font-size:12px;
-  letter-spacing:.32em;
-  color:var(--muted);
-  font-weight:600;
-}
+.store{font-size:12px;letter-spacing:.32em;margin-right:-.32em;color:var(--muted);font-weight:600}
 .logo-fallback{display:none;font-weight:900;letter-spacing:.2em}
 .no-logo img{display:none}
 .no-logo .logo-fallback{display:block}
+.logo-box img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 main{padding:0 20px 20px}
 .page{display:none;padding-top:22px}
 .page.active{display:block}
 #home{padding-top:0}
-
-.hero{
-  min-height:55vh;
-  min-height:55dvh;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:45px 0 35px;
-  border-bottom:1px solid var(--line);
-}
+.hero{min-height:55vh;min-height:55dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:45px 0 35px;border-bottom:1px solid var(--line)}
+.js .hero{opacity:0}
+.js .hero.ready{opacity:1}
 .hero-logo{width:min(74vw,320px);display:flex;justify-content:center}
 .hero-logo img{width:100%;height:auto;display:block}
 .hero-logo .logo-fallback{font-size:34px}
-.hero h1{
-  margin:34px 0 0;
-  font-size:clamp(25px,7vw,36px);
-  line-height:1.12;
-  font-weight:800;
-  letter-spacing:.04em;
-}
-.hero-meta{
-  margin:20px 0 0;
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-  font-size:12px;
-  color:var(--muted);
-  letter-spacing:.13em;
-}
+.hero h1{margin:34px 0 0;font-size:clamp(25px,7vw,36px);line-height:1.12;font-weight:800;letter-spacing:.04em}
+.hero-meta{margin:20px 0 0;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--muted);letter-spacing:.13em}
 .home-info{padding:30px 0 8px}
-.home-info h2{
-  margin:0 0 13px;
-  font-size:15px;
-  letter-spacing:.2em;
-}
-.home-info p{
-  margin:0;
-  color:#aaa;
-  font-size:13px;
-  line-height:1.8;
-}
-.home-drop{
-  padding:28px 0;
-  border-bottom:1px solid var(--line);
-}
-.drop-label{
-  color:var(--muted);
-  font-size:10px;
-  letter-spacing:.2em;
-  margin-bottom:12px;
-}
-.drop-title{
-  font-size:17px;
-  font-weight:700;
-  letter-spacing:.08em;
-  line-height:1.5;
-}
-.home-description{
-  color:#aaa;
-  font-size:13px;
-  line-height:1.8;
-  margin:12px 0 0;
-}
-h2{
-  margin:0 0 20px;
-  font-size:21px;
-  letter-spacing:.06em;
-}
-.section-note{
-  margin:-10px 0 20px;
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.5;
-}
+.home-info h2{margin:0 0 13px;font-size:15px;letter-spacing:.2em}
+.home-info p{margin:0;color:#aaa;font-size:13px;line-height:1.8}
+.home-drop{padding:28px 0;border-bottom:1px solid var(--line)}
+.drop-label{color:var(--muted);font-size:10px;letter-spacing:.2em;margin-bottom:12px}
+.drop-title{font-size:17px;font-weight:700;letter-spacing:.08em;line-height:1.5}
+.home-description{color:#aaa;font-size:13px;line-height:1.8;margin:12px 0 0}
+h2{margin:0 0 20px;font-size:21px;letter-spacing:.06em}
+.section-note{margin:-10px 0 20px;color:var(--muted);font-size:12px;line-height:1.5}
 .empty{color:var(--muted);line-height:1.7;font-size:13px}
-.products{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
-.product{
-  position:relative;
-  min-width:0;
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:12px;
-  overflow:hidden;
-  transition:border-color .2s,transform .2s;
-}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product{position:relative;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .2s,transform .2s}
 .product:active{transform:scale(.98)}
-.product-open{
-  width:100%;
-  padding:0;
-  background:none;
-  border:0;
-  color:inherit;
-  text-align:left;
-}
-.product-visual{
-  aspect-ratio:4/4.7;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:linear-gradient(145deg,#151515,#090909);
-  border-bottom:1px solid var(--line);
-  padding:15px;
-}
-.visual-mark{
-  font-size:clamp(25px,8vw,42px);
-  font-weight:900;
-  letter-spacing:-.08em;
-  color:#303030;
-  text-align:center;
-}
+.product-open{width:100%;padding:0;background:none;border:0;color:inherit;text-align:left}
+.product-visual{aspect-ratio:4/4.7;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#151515,#090909);border-bottom:1px solid var(--line);padding:15px}
+.visual-mark{font-size:clamp(25px,8vw,42px);font-weight:900;letter-spacing:-.08em;color:#303030;text-align:center}
 .visual-mark.small{font-size:25px;letter-spacing:.12em}
 .product-info{padding:12px}
-.product-name{
-  display:block;
-  font-size:12px;
-  line-height:1.4;
-  letter-spacing:.07em;
-  font-weight:700;
-}
-.product-price{
-  display:block;
-  margin-top:8px;
-  font-size:12px;
-  color:#ddd;
-}
-.product-status{
-  display:block;
-  margin-top:6px;
-  font-size:10px;
-  color:var(--muted);
-}
-.heart{
-  position:absolute;
-  right:9px;
-  top:9px;
-  width:36px;
-  height:36px;
-  border:1px solid #444;
-  border-radius:50%;
-  color:#aaa;
-  background:rgba(8,8,8,.9);
-  font-size:18px;
-  z-index:2;
-  transition:background .2s,color .2s;
-}
+.product-name{display:block;font-size:12px;line-height:1.4;letter-spacing:.07em;font-weight:700}
+.product-price{display:block;margin-top:8px;font-size:12px;color:#ddd}
+.product-status{display:block;margin-top:6px;font-size:10px;color:var(--muted)}
+.heart{position:absolute;right:9px;top:9px;width:36px;height:36px;border:1px solid #444;border-radius:50%;color:#aaa;background:rgba(8,8,8,.9);font-size:18px;z-index:2;transition:background .2s,color .2s}
 .heart.active{color:#fff;border-color:#fff;background:#222}
-
-.detail-back{
-  background:none;
-  border:0;
-  color:#aaa;
-  padding:0 0 20px;
-  font-size:12px;
-  letter-spacing:.05em;
-}
-.detail-visual{
-  width:100%;
-  aspect-ratio:1/1;
-  background:linear-gradient(145deg,#151515,#080808);
-  border:1px solid var(--line);
-  border-radius:14px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  margin-bottom:22px;
-}
+.detail-back{background:none;border:0;color:#aaa;padding:0 0 20px;font-size:12px;letter-spacing:.05em}
+.detail-visual{width:100%;aspect-ratio:1/1;background:linear-gradient(145deg,#151515,#080808);border:1px solid var(--line);border-radius:14px;display:flex;justify-content:center;align-items:center;margin-bottom:22px}
 .detail-visual .visual-mark{font-size:75px}
-.detail-title{
-  font-size:22px;
-  font-weight:800;
-  letter-spacing:.06em;
-  margin:0 0 12px;
-}
-.detail-price{
-  font-size:17px;
-  font-weight:700;
-  margin:0 0 14px;
-}
-.estimate{
-  display:block;
-  font-size:10px;
-  color:var(--muted);
-  font-weight:400;
-  margin-top:5px;
-}
-.detail-description{
-  color:#aaa;
-  font-size:13px;
-  line-height:1.7;
-  margin:0 0 25px;
-}
-.detail-label{
-  font-size:11px;
-  color:#aaa;
-  letter-spacing:.12em;
-  margin-bottom:12px;
-  display:block;
-}
-.specs{
-  border-top:1px solid var(--line);
-  margin:20px 0 25px;
-}
-.spec-row{
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-  padding:13px 0;
-  border-bottom:1px solid var(--line);
-  font-size:12px;
-}
+.detail-title{font-size:22px;font-weight:800;letter-spacing:.06em;margin:0 0 12px}
+.detail-price{font-size:17px;font-weight:700;margin:0 0 14px}
+.estimate{display:block;font-size:10px;color:var(--muted);font-weight:400;margin-top:5px}
+.detail-description{color:#aaa;font-size:13px;line-height:1.7;margin:0 0 25px}
+.detail-label{font-size:11px;color:#aaa;letter-spacing:.12em;margin-bottom:12px;display:block}
+.specs{border-top:1px solid var(--line);margin:20px 0 25px}
+.spec-row{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}
 .spec-row span:first-child{color:var(--muted)}
 .spec-row span:last-child{text-align:right}
-.sizes{
-  display:flex;
-  gap:9px;
-  flex-wrap:wrap;
-  margin-bottom:22px;
-}
-.size-btn{
-  min-width:48px;
-  padding:12px 14px;
-  border:1px solid #333;
-  background:#080808;
-  color:#fff;
-  border-radius:9px;
-  transition:all .18s;
-}
-.size-btn.selected{
-  color:#000;
-  background:#fff;
-  border-color:#fff;
-}
+.sizes{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
+.size-btn{min-width:48px;padding:12px 14px;border:1px solid #333;background:#080808;color:#fff;border-radius:9px;transition:all .18s}
+.size-btn.selected{color:#000;background:#fff;border-color:#fff}
 .detail-actions{display:grid;gap:10px}
-.action-btn,.secondary-btn,.link-btn{
-  width:100%;
-  border-radius:10px;
-  padding:15px 18px;
-  font-size:12px;
-  letter-spacing:.06em;
-  font-weight:700;
-  transition:all .2s;
-}
-.action-btn{
-  background:#f5f5f5;
-  color:#000;
-  border:1px solid #f5f5f5;
-}
+.action-btn,.secondary-btn,.link-btn{width:100%;border-radius:10px;padding:15px 18px;font-size:12px;letter-spacing:.06em;font-weight:700;transition:all .2s}
+.action-btn{background:#f5f5f5;color:#000;border:1px solid #f5f5f5}
 .action-btn:active{background:#ccc}
-.secondary-btn{
-  background:#111;
-  border:1px solid #333;
-  color:white;
-}
+.secondary-btn{background:#111;border:1px solid #333;color:white}
 .secondary-btn:active{background:#252525}
-.link-btn{
-  background:none;
-  color:white;
-  border:1px solid #444;
-}
-.coming-note{
-  margin-top:15px;
-  font-size:11px;
-  color:var(--muted);
-  line-height:1.7;
-}
-.notice{
-  padding:13px;
-  border:1px solid #292929;
-  background:#0b0b0b;
-  color:#999;
-  border-radius:9px;
-  font-size:11px;
-  line-height:1.6;
-  margin-top:18px;
-}
+.link-btn{background:none;color:white;border:1px solid #444}
+.coming-note{margin-top:15px;font-size:11px;color:var(--muted);line-height:1.7}
+.notice{padding:13px;border:1px solid #292929;background:#0b0b0b;color:#999;border-radius:9px;font-size:11px;line-height:1.6;margin-top:18px}
 .favorite-list,.cart-list{display:grid;gap:12px}
-.list-item{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:12px;
-  border:1px solid var(--line);
-  background:var(--panel);
-  border-radius:11px;
-}
-.mini-visual{
-  width:65px;
-  height:72px;
-  flex-shrink:0;
-  background:#151515;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:#444;
-  font-size:21px;
-  font-weight:900;
-}
+.list-item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);background:var(--panel);border-radius:11px}
+.mini-visual{width:65px;height:72px;flex-shrink:0;background:#151515;display:flex;align-items:center;justify-content:center;color:#444;font-size:21px;font-weight:900}
 .list-info{flex:1;min-width:0}
 .list-info strong{font-size:11px;letter-spacing:.04em}
-.list-info small{
-  display:block;
-  margin-top:6px;
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.5;
-}
-.list-button{
-  background:#171717;
-  border:1px solid #333;
-  color:white;
-  border-radius:8px;
-  padding:10px;
-  font-size:10px;
-  white-space:nowrap;
-}
-.remove-btn{
-  border:0;
-  background:none;
-  color:#888;
-  font-size:10px;
-  margin-top:9px;
-  padding:0;
-}
-.quantity{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin-top:10px;
-  font-size:12px;
-}
-.quantity button{
-  width:29px;
-  height:29px;
-  background:#171717;
-  border:1px solid #333;
-  color:white;
-  border-radius:7px;
-}
-.cart-summary{
-  margin-top:20px;
-  padding:16px;
-  border:1px solid var(--line);
-  border-radius:10px;
-  background:#0b0b0b;
-}
+.list-info small{display:block;margin-top:6px;color:var(--muted);font-size:11px;line-height:1.5}
+.list-button{background:#171717;border:1px solid #333;color:white;border-radius:8px;padding:10px;font-size:10px;white-space:nowrap}
+.remove-btn{border:0;background:none;color:#888;font-size:10px;margin-top:9px;padding:0}
+.quantity{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12px}
+.quantity button{width:29px;height:29px;background:#171717;border:1px solid #333;color:white;border-radius:7px}
+.cart-summary{margin-top:20px;padding:16px;border:1px solid var(--line);border-radius:10px;background:#0b0b0b}
 .cart-summary strong{font-size:13px}
-.cart-summary p{
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.6;
-  margin:9px 0 0;
-}
-.profile-card{
-  border:1px solid var(--line);
-  background:var(--panel);
-  border-radius:12px;
-  padding:20px;
-}
-.profile-logo{
-  font-size:28px;
-  font-weight:900;
-  letter-spacing:.15em;
-}
-.profile-text{
-  font-size:13px;
-  line-height:1.7;
-  color:var(--muted);
-}
-nav{
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  z-index:20;
-  background:rgba(0,0,0,.94);
-  -webkit-backdrop-filter:blur(14px);
-  backdrop-filter:blur(14px);
-  border-top:1px solid var(--line);
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  padding:10px 3px calc(10px + var(--safe-bottom));
-}
-nav button{
-  background:none;
-  border:0;
-  color:#777;
-  font-size:10px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:5px;
-  padding:2px 0;
-  transition:color .2s,transform .2s;
-}
+.cart-summary p{color:var(--muted);font-size:11px;line-height:1.6;margin:9px 0 0}
+.profile-card{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:20px}
+.profile-logo{font-size:28px;font-weight:900;letter-spacing:.15em}
+.profile-text{font-size:13px;line-height:1.7;color:var(--muted)}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:rgba(0,0,0,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:10px 3px calc(10px + var(--safe-bottom))}
+nav button{background:none;border:0;color:#777;white-space:nowrap;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:2px 0;transition:color .2s,transform .2s}
 nav button b{font-size:19px;font-weight:400}
 nav button.active{color:#fff}
-nav button:focus-visible,.link-btn:focus-visible,
-.action-btn:focus-visible,.size-btn:focus-visible{
-  outline:2px solid #fff;
-  outline-offset:3px;
-}
-@media(min-width:650px){
-  main{max-width:760px;margin:0 auto}
-  .products{grid-template-columns:repeat(3,minmax(0,1fr))}
-  nav{left:50%;right:auto;width:min(100%,760px);transform:translateX(-50%)}
-}
-@media(prefers-reduced-motion:no-preference){
-  .page.active{animation:fadeIn .2s ease}
-  @keyframes fadeIn{from{opacity:.5}to{opacity:1}}
-}
+nav button:focus-visible,.link-btn:focus-visible,.action-btn:focus-visible,.size-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(min-width:650px){main{max-width:760px;margin:0 auto}.products{grid-template-columns:repeat(3,minmax(0,1fr))}nav{left:50%;right:auto;width:min(100%,760px);transform:translateX(-50%)}}
+@media(prefers-reduced-motion:no-preference){.page.active{animation:fadeIn .2s ease}.js .hero{transition:opacity .9s ease}@keyframes fadeIn{from{opacity:.5}to{opacity:1}}}
 </style>
 </head>
 
 <body>
 <header>
   <div class="brand logo-box">
-    <img src="kv.PNG" alt="KV" decoding="async" onerror="this.parentNode.classList.add('no-logo')">
+    <img src="kv.PNG" alt="KV" decoding="async" draggable="false" onerror="this.parentNode.classList.add('no-logo')">
     <span class="logo-fallback">KAVON</span>
   </div>
   <div class="store">STORE</div>
@@ -497,12 +121,10 @@ nav button:focus-visible,.link-btn:focus-visible,
   <section id="home" class="page active">
     <div class="hero">
       <div class="hero-logo logo-box">
-        <img src="kavon.PNG" alt="KAVON" decoding="async" onerror="this.parentNode.classList.add('no-logo')">
+        <img src="kavon.PNG" alt="KAVON" decoding="async" draggable="false" onerror="this.parentNode.classList.add('no-logo')">
         <span class="logo-fallback">KAVON</span>
       </div>
-
       <h1>NO LIMITS.<br>ONE STYLE.</h1>
-
       <div class="hero-meta">
         <span>UNISEX STREETWEAR</span>
         <span>FIRST DROP / 001</span>
@@ -568,7 +190,7 @@ nav button:focus-visible,.link-btn:focus-visible,
 </main>
 
 <nav>
-  <button class="active" data-page="home" onclick="showPage('home',this)"><b>⌂</b>Главная</button>
+  <button class="active" aria-current="page" data-page="home" onclick="showPage('home',this)"><b>⌂</b>Главная</button>
   <button data-page="catalog" onclick="showPage('catalog',this)"><b>▦</b>Каталог</button>
   <button data-page="favorites" onclick="showPage('favorites',this)"><b>♡</b>Избранное</button>
   <button data-page="cart" onclick="showPage('cart',this)"><b>♧</b>Корзина</button>
@@ -576,7 +198,7 @@ nav button:focus-visible,.link-btn:focus-visible,
 </nav>
 
 <script>
-const tg = window.Telegram?.WebApp || null;
+const tg=window.Telegram?.WebApp||null;
 
 if(tg){
   try{tg.ready();tg.expand();}catch(e){}
@@ -586,73 +208,19 @@ if(tg){
   try{tg.disableVerticalSwipes();}catch(e){}
 }
 
-const products = [
-  {
-    id:"tee",
-    name:"OVERSIZED T-SHIRT",
-    mark:"K",
-    price:"2 490–2 990 ₽",
-    description:"Свободная футболка в минималистичном streetwear-стиле. Базовая модель первой коллекции KAVON с акцентом на комфорт и универсальность.",
-    sizes:["XS","S","M","L","XL"],
-    colors:"Чёрный, светло-серый",
-    material:"Хлопок (планируемый состав)",
-    fit:"Oversized",
-    category:"Футболка"
-  },
-  {
-    id:"hoodie",
-    name:"BLACK HOODIE",
-    mark:"KV",
-    price:"4 990–5 990 ₽",
-    description:"Чёрная кофта свободного кроя. Минималистичный дизайн, универсальный силуэт и возможность сочетать с остальными предметами коллекции.",
-    sizes:["XS","S","M","L","XL"],
-    colors:"Чёрный",
-    material:"Хлопок с добавлением полиэстера (планируемый состав)",
-    fit:"Oversized",
-    category:"Худи / кофта"
-  },
-  {
-    id:"shorts",
-    name:"BAGGY SHORTS",
-    mark:"01",
-    price:"2 990–3 490 ₽",
-    description:"Широкие удлинённые шорты baggy в графитовом цвете. Свободный силуэт для повседневных образов.",
-    sizes:["XS","S","M","L","XL"],
-    colors:"Графитовый",
-    material:"Хлопковый трикотаж (планируемый состав)",
-    fit:"Baggy",
-    category:"Шорты"
-  },
-  {
-    id:"socks",
-    name:"SOCKS",
-    mark:"K.",
-    price:"590–790 ₽",
-    description:"Минималистичные носки для повседневного использования. Базовый аксессуар первой коллекции KAVON.",
-    sizes:["35–38","39–42","43–46"],
-    colors:"Белый, чёрный",
-    material:"Хлопок с эластаном (планируемый состав)",
-    fit:"Универсальная посадка",
-    category:"Носки"
-  },
-  {
-    id:"bag",
-    name:"CROSSBODY BAG",
-    mark:"K",
-    price:"1 990–2 490 ₽",
-    description:"Компактная сумка через плечо. Практичный аксессуар в минималистичном стиле KAVON.",
-    sizes:["ONE SIZE"],
-    colors:"Чёрный, серый",
-    material:"Синтетическая ткань (планируемый материал)",
-    fit:"Регулируемый ремень",
-    category:"Сумка"
-  }
+const products=[
+  {id:"tee",name:"OVERSIZED T-SHIRT",mark:"K",price:"2 490–2 990 ₽",description:"Свободная футболка в минималистичном streetwear-стиле. Базовая модель первой коллекции KAVON с акцентом на комфорт и универсальность.",sizes:["XS","S","M","L","XL"],colors:"Чёрный, светло-серый",material:"Хлопок (планируемый состав)",fit:"Oversized",category:"Футболка"},
+  {id:"hoodie",name:"BLACK HOODIE",mark:"KV",price:"4 990–5 990 ₽",description:"Чёрная кофта свободного кроя. Минималистичный дизайн, универсальный силуэт и возможность сочетать с остальными предметами коллекции.",sizes:["XS","S","M","L","XL"],colors:"Чёрный",material:"Хлопок с добавлением полиэстера (планируемый состав)",fit:"Oversized",category:"Худи / кофта"},
+  {id:"shorts",name:"BAGGY SHORTS",mark:"01",price:"2 990–3 490 ₽",description:"Широкие удлинённые шорты baggy в графитовом цвете. Свободный силуэт для повседневных образов.",sizes:["XS","S","M","L","XL"],colors:"Графитовый",material:"Хлопковый трикотаж (планируемый состав)",fit:"Baggy",category:"Шорты"},
+  {id:"socks",name:"SOCKS",mark:"K.",price:"590–790 ₽",description:"Минималистичные носки для повседневного использования. Базовый аксессуар первой коллекции KAVON.",sizes:["35–38","39–42","43–46"],colors:"Белый, чёрный",material:"Хлопок с эластаном (планируемый состав)",fit:"Универсальная посадка",category:"Носки"},
+  {id:"bag",name:"CROSSBODY BAG",mark:"K",price:"1 990–2 490 ₽",description:"Компактная сумка через плечо. Практичный аксессуар в минималистичном стиле KAVON.",sizes:["ONE SIZE"],colors:"Чёрный, серый",material:"Синтетическая ткань (планируемый материал)",fit:"Регулируемый ремень",category:"Сумка"}
 ];
 
 function loadData(key,fallback){
   try{
     const value=localStorage.getItem(key);
-    return value?JSON.parse(value):fallback;
+    const data=value?JSON.parse(value):fallback;
+    return Array.isArray(data)?data:fallback;
   }catch(e){return fallback;}
 }
 
@@ -679,17 +247,24 @@ function getProduct(id){
 }
 
 function showPage(id,button){
+  const page=document.getElementById(id);
+  if(!page)return;
   currentPage=id;
 
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  const page=document.getElementById(id);
-  if(!page)return;
   page.classList.add("active");
 
-  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll("nav button").forEach(b=>{
+    b.classList.remove("active");
+    b.removeAttribute("aria-current");
+  });
 
-  const navButton=button||document.querySelector('nav button[data-page="'+id+'"]');
-  if(navButton)navButton.classList.add("active");
+  const tab=id==="detail"?previousPage:id;
+  const navButton=(id==="detail"?null:button)||document.querySelector('nav button[data-page="'+tab+'"]');
+  if(navButton){
+    navButton.classList.add("active");
+    navButton.setAttribute("aria-current","page");
+  }
 
   if(id==="favorites")renderFavorites();
   if(id==="cart")renderCart();
@@ -708,7 +283,8 @@ function renderProducts(){
   grid.innerHTML=products.map(p=>`
     <article class="product">
       <button class="heart ${favorites.includes(p.id)?"active":""}"
-        aria-label="Добавить в избранное"
+        aria-label="${favorites.includes(p.id)?"Убрать из избранного":"Добавить в избранное"}"
+        aria-pressed="${favorites.includes(p.id)}"
         onclick="toggleFavorite('${p.id}',event)">
         ${favorites.includes(p.id)?"♥":"♡"}
       </button>
@@ -845,11 +421,7 @@ function addToCart(id){
   if(existing){
     existing.quantity+=1;
   }else{
-    cart.push({
-      id:id,
-      size:selectedSize,
-      quantity:1
-    });
+    cart.push({id:id,size:selectedSize,quantity:1});
   }
 
   saveData();
@@ -864,22 +436,7 @@ function showMessage(message){
   const toast=document.createElement("div");
   toast.id="storeToast";
   toast.textContent=message;
-  toast.style.cssText=`
-    position:fixed;
-    left:20px;
-    right:20px;
-    bottom:calc(var(--nav-h) + var(--safe-bottom) + 22px);
-    z-index:100;
-    background:#f5f5f5;
-    color:#000;
-    padding:14px 18px;
-    border-radius:10px;
-    text-align:center;
-    font-size:12px;
-    font-weight:600;
-    box-shadow:0 8px 30px rgba(0,0,0,.4);
-    animation:fadeIn .2s ease;
-  `;
+  toast.style.cssText="position:fixed;left:20px;right:20px;bottom:calc(var(--nav-h) + var(--safe-bottom) + 22px);z-index:100;background:#f5f5f5;color:#000;padding:14px 18px;border-radius:10px;text-align:center;font-size:12px;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.4);animation:fadeIn .2s ease;";
   document.body.appendChild(toast);
 
   setTimeout(()=>toast.remove(),2200);
@@ -888,7 +445,7 @@ function showMessage(message){
 function renderCart(){
   const container=document.getElementById("cartList");
 
-  cart=cart.filter(item=>getProduct(item.id)&&item.quantity>0);
+  cart=cart.filter(item=>item&&getProduct(item.id)&&item.quantity>0);
 
   if(!cart.length){
     container.innerHTML='<p class="empty">Корзина пока пуста. Открой каталог и добавь понравившиеся модели.</p><div class="notice">Корзина пока работает как список выбранных товаров. Заказать или оплатить товары сейчас нельзя.</div>';
@@ -960,6 +517,15 @@ document.querySelectorAll(".logo-box img").forEach(img=>{
     img.parentNode.classList.add("no-logo");
   }
 });
+
+(function(){
+  const hero=document.querySelector(".hero");
+  const img=document.querySelector(".hero-logo img");
+  let shown=false;
+  function reveal(){if(shown)return;shown=true;if(hero)hero.classList.add("ready");}
+  if(!img||img.complete){reveal();}
+  else{img.addEventListener("load",reveal);img.addEventListener("error",reveal);setTimeout(reveal,1500);}
+})();
 
 renderProducts();
 renderFavorites();
