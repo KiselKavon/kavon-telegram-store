@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -47,8 +48,18 @@ display:flex;justify-content:space-between;align-items:center;
 background:var(--bg);border-bottom:1px solid var(--line);
 transition:background .3s,border-color .3s
 }
-.brand{height:28px;display:flex;align-items:center;background:var(--bg)}
-.brand img{height:28px;width:auto;display:block;background:transparent}
+
+/* Логотип в шапке */
+.brand{
+width:28px;height:28px;
+display:flex;align-items:center;justify-content:center;
+background:var(--bg);flex-shrink:0
+}
+.brand img{
+width:28px;height:28px;
+object-fit:contain;display:block;background:transparent;
+opacity:1;transition:opacity .3s ease
+}
 .store{font-size:12px;letter-spacing:.32em;margin-right:-.32em;color:var(--muted);font-weight:600}
 .logo-fallback{display:none;font-weight:900;letter-spacing:.2em}
 .no-logo img{display:none}
@@ -59,6 +70,7 @@ html[data-theme="light"] header{background:#fff}
 html[data-theme="light"] .brand,
 html[data-theme="light"] .hero-logo{background:#fff}
 html[data-theme="light"] .logo-fallback{color:#111}
+
 main{padding:0 20px 20px}
 .page{display:none;padding-top:22px}
 .page.active{display:block;animation:fadeIn .28s var(--ease)}
@@ -75,9 +87,21 @@ text-align:center;padding:45px 0 35px;border-bottom:1px solid var(--line)
 .hero.ready>*{animation:rise .8s var(--ease) backwards}
 .hero.ready>:nth-child(2){animation-delay:.12s}
 .hero.ready>:nth-child(3){animation-delay:.24s}
-.hero-logo{width:min(74vw,320px);display:flex;justify-content:center;background:var(--bg)}
-.hero-logo img{width:100%;height:auto;display:block;background:transparent}
+
+/* Логотип на главной — одинаковая область для обеих тем */
+.hero-logo{
+width:min(74vw,320px);
+height:65px;
+display:flex;align-items:center;justify-content:center;
+background:var(--bg)
+}
+.hero-logo img{
+width:100%;height:100%;
+object-fit:contain;display:block;background:transparent;
+opacity:1;transition:opacity .3s ease
+}
 .hero-logo .logo-fallback{font-size:34px}
+
 .hero h1{margin:34px 0 0;font-size:clamp(25px,7vw,36px);line-height:1.12;font-weight:800;letter-spacing:.04em;text-wrap:balance}
 .hero-meta{margin:20px 0 0;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--muted);letter-spacing:.13em}
 .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
@@ -397,25 +421,55 @@ function getProduct(id){
   return products.find(p=>p.id===id);
 }
 
+/* Переключение темы и плавная смена логотипов */
 function setTheme(theme,silent){
   if(theme!=="dark"&&theme!=="light")return;
 
   document.documentElement.dataset.theme=theme;
-  try{localStorage.setItem("kavon_theme",theme);}catch(e){}
+
+  try{
+    localStorage.setItem("kavon_theme",theme);
+  }catch(e){}
 
   ["headerLogo","heroLogo"].forEach(id=>{
     const img=document.getElementById(id);
     if(!img)return;
+
     const next=img.dataset[theme];
+
+    if(img.getAttribute("src")===next){
+      img.style.opacity="1";
+      return;
+    }
+
+    img.style.opacity="0";
+
+    const showLogo=()=>{
+      requestAnimationFrame(()=>{
+        img.style.opacity="1";
+      });
+    };
+
+    img.onload=showLogo;
+    img.onerror=()=>{
+      img.parentNode.classList.add("no-logo");
+      img.style.opacity="1";
+    };
+
     img.parentNode.classList.remove("no-logo");
-    if(img.getAttribute("src")!==next)img.src=next;
+    img.src=next;
+
+    if(img.complete&&img.naturalWidth>0)showLogo();
   });
 
   document.getElementById("darkThemeBtn").classList.toggle("selected",theme==="dark");
   document.getElementById("lightThemeBtn").classList.toggle("selected",theme==="light");
-  document.getElementById("currentThemeLabel").textContent=theme==="dark"?"Чёрная":"Белая";
+
+  document.getElementById("currentThemeLabel").textContent=
+    theme==="dark"?"Чёрная":"Белая";
 
   const color=theme==="dark"?"#000000":"#ffffff";
+
   try{tg?.setHeaderColor(color);}catch(e){}
   try{tg?.setBackgroundColor(color);}catch(e){}
   try{tg?.setBottomBarColor(color);}catch(e){}
@@ -462,7 +516,10 @@ function showPage(id,button){
     navButton.setAttribute("aria-current","page");
   }
 
-  try{id==="detail"?tg.BackButton.show():tg.BackButton.hide();}catch(e){}
+  try{
+    if(id==="detail")tg.BackButton.show();
+    else tg.BackButton.hide();
+  }catch(e){}
 
   if(id==="favorites")renderFavorites();
   if(id==="cart")renderCart();
@@ -733,7 +790,7 @@ function updateProfile(){
   }
 }
 
-/* External links open through Telegram when available */
+/* Внешние ссылки */
 document.querySelectorAll(".social-link[href]").forEach(a=>{
   a.addEventListener("click",e=>{
     haptic();
@@ -744,9 +801,10 @@ document.querySelectorAll(".social-link[href]").forEach(a=>{
   });
 });
 
-/* Logos are set by the theme first, so the hero waits for the right file */
+/* Загружаем тему при запуске */
 loadTheme();
 
+/* Плавное появление главного экрана */
 (function(){
   const hero=document.querySelector(".hero");
   const img=document.querySelector(".hero-logo img");
@@ -767,13 +825,14 @@ loadTheme();
   }
 })();
 
-/* Scroll reveal for the lower blocks on the home page */
+/* Появление блоков при прокрутке */
 (function(){
   const items=document.querySelectorAll(".reveal");
   if(!("IntersectionObserver" in window)){
     items.forEach(el=>el.classList.add("in"));
     return;
   }
+
   const io=new IntersectionObserver(entries=>{
     entries.forEach(en=>{
       if(en.isIntersecting){
@@ -782,6 +841,7 @@ loadTheme();
       }
     });
   },{threshold:.15});
+
   items.forEach(el=>io.observe(el));
 })();
 
