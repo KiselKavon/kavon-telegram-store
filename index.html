@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -8,388 +7,111 @@
 <meta name="color-scheme" content="dark">
 <title>KAVON STORE</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
+<script>document.documentElement.className+=' js';</script>
 <style>
-:root{
-  --bg:#000;
-  --text:#f5f5f5;
-  --muted:#858585;
-  --line:#222;
-  --panel:#0b0b0b;
-  --nav-h:64px;
-  --safe-top:calc(env(safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px));
-  --safe-bottom:env(safe-area-inset-bottom,0px);
-}
+:root{--bg:#000;--text:#f5f5f5;--muted:#858585;--line:#222;--panel:#0b0b0b;--nav-h:64px;--safe-top:calc(max(env(safe-area-inset-top,0px),var(--tg-safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,0px));--safe-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--tg-safe-area-inset-bottom,0px)) + var(--tg-content-safe-area-inset-bottom,0px))}
 *{box-sizing:border-box}
-html{
-  background:var(--bg);
-  -webkit-text-size-adjust:100%;
-  overscroll-behavior:none;
-}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
-  min-height:100vh;
-  min-height:100dvh;
-  padding-bottom:calc(var(--nav-h) + var(--safe-bottom) + 12px);
-  -webkit-font-smoothing:antialiased;
-  -webkit-tap-highlight-color:transparent;
-}
+html{background:var(--bg);-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;min-height:100vh;min-height:100dvh;padding-bottom:calc(var(--nav-h) + var(--safe-bottom) + 12px);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 button{font-family:inherit;touch-action:manipulation;cursor:pointer}
-header{
-  position:sticky;
-  top:0;
-  z-index:20;
-  padding:calc(var(--safe-top) + 14px) 20px 14px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  background:#000;
-  border-bottom:1px solid var(--line);
-}
+button:active{transform:scale(.97)}
+header{position:sticky;top:0;z-index:20;padding:calc(var(--safe-top) + 14px) 20px 14px;display:flex;justify-content:space-between;align-items:center;background:#000;border-bottom:1px solid var(--line)}
 .brand{height:28px;display:flex;align-items:center}
 .brand img{height:28px;width:auto;display:block}
-.store{
-  font-size:12px;
-  letter-spacing:.32em;
-  color:var(--muted);
-  font-weight:600;
-}
+.store{font-size:12px;letter-spacing:.32em;margin-right:-.32em;color:var(--muted);font-weight:600}
 .logo-fallback{display:none;font-weight:900;letter-spacing:.2em}
 .no-logo img{display:none}
 .no-logo .logo-fallback{display:block}
+.logo-box img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 main{padding:0 20px 20px}
 .page{display:none;padding-top:22px}
 .page.active{display:block}
 #home{padding-top:0}
-.hero{
-  min-height:58vh;
-  min-height:58dvh;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:44px 0 40px;
-  border-bottom:1px solid var(--line);
-}
+.hero{min-height:55vh;min-height:55dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:45px 0 35px;border-bottom:1px solid var(--line)}
+.js .hero{opacity:0}
+.js .hero.ready{opacity:1}
 .hero-logo{width:min(74vw,320px);display:flex;justify-content:center}
 .hero-logo img{width:100%;height:auto;display:block}
 .hero-logo .logo-fallback{font-size:34px}
-.hero h1{
-  margin:44px 0 0;
-  font-size:clamp(26px,8vw,38px);
-  line-height:1.08;
-  font-weight:800;
-  letter-spacing:.04em;
-}
-.hero-meta{
-  margin:22px 0 0;
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-  font-size:13px;
-  color:var(--muted);
-  letter-spacing:.06em;
-}
-.soon{padding:36px 0 8px}
-.soon h2{margin:0 0 10px;font-size:15px;letter-spacing:.2em}
-.empty{color:var(--muted);line-height:1.55}
-.link-btn,.action-btn{
-  background:none;
-  color:var(--text);
-  border:1px solid #444;
-  border-radius:999px;
-  padding:13px 22px;
-  font-size:13px;
-  letter-spacing:.04em;
-}
-.action-btn{
-  width:100%;
-  background:#f5f5f5;
-  color:#000;
-  border-color:#f5f5f5;
-  font-weight:700;
-}
-.action-btn:disabled{
-  opacity:.35;
-  cursor:not-allowed;
-}
-.secondary-btn{
-  width:100%;
-  background:#111;
-  border:1px solid #333;
-  color:white;
-  padding:14px;
-  border-radius:10px;
-}
-h2{
-  margin:0 0 20px;
-  font-size:21px;
-  letter-spacing:.06em;
-}
-.section-note{
-  margin:-10px 0 20px;
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.5;
-}
-.products{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
-.product{
-  position:relative;
-  min-width:0;
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:10px;
-  overflow:hidden;
-}
-.product-open{
-  width:100%;
-  padding:0;
-  background:none;
-  border:0;
-  color:inherit;
-  text-align:left;
-}
-.product-visual{
-  aspect-ratio:4/4.7;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:#101010;
-  border-bottom:1px solid var(--line);
-  padding:15px;
-}
-.visual-mark{
-  font-size:clamp(25px,8vw,42px);
-  font-weight:900;
-  letter-spacing:-.08em;
-  color:#292929;
-  text-align:center;
-}
+.hero h1{margin:34px 0 0;font-size:clamp(25px,7vw,36px);line-height:1.12;font-weight:800;letter-spacing:.04em}
+.hero-meta{margin:20px 0 0;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--muted);letter-spacing:.13em}
+.home-info{padding:30px 0 8px}
+.home-info h2{margin:0 0 13px;font-size:15px;letter-spacing:.2em}
+.home-info p{margin:0;color:#aaa;font-size:13px;line-height:1.8}
+.home-drop{padding:28px 0;border-bottom:1px solid var(--line)}
+.drop-label{color:var(--muted);font-size:10px;letter-spacing:.2em;margin-bottom:12px}
+.drop-title{font-size:17px;font-weight:700;letter-spacing:.08em;line-height:1.5}
+.home-description{color:#aaa;font-size:13px;line-height:1.8;margin:12px 0 0}
+h2{margin:0 0 20px;font-size:21px;letter-spacing:.06em}
+.section-note{margin:-10px 0 20px;color:var(--muted);font-size:12px;line-height:1.5}
+.empty{color:var(--muted);line-height:1.7;font-size:13px}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product{position:relative;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .2s,transform .2s}
+.product:active{transform:scale(.98)}
+.product-open{width:100%;padding:0;background:none;border:0;color:inherit;text-align:left}
+.product-visual{aspect-ratio:4/4.7;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#151515,#090909);border-bottom:1px solid var(--line);padding:15px}
+.visual-mark{font-size:clamp(25px,8vw,42px);font-weight:900;letter-spacing:-.08em;color:#303030;text-align:center}
 .visual-mark.small{font-size:25px;letter-spacing:.12em}
 .product-info{padding:12px}
-.product-name{
-  display:block;
-  font-size:12px;
-  line-height:1.4;
-  letter-spacing:.07em;
-  font-weight:700;
-}
-.product-status{
-  display:block;
-  margin-top:7px;
-  font-size:10px;
-  color:var(--muted);
-}
-.heart{
-  position:absolute;
-  right:9px;
-  top:9px;
-  width:34px;
-  height:34px;
-  border:1px solid #333;
-  border-radius:50%;
-  color:#aaa;
-  background:#080808;
-  font-size:18px;
-  z-index:2;
-}
-.heart.active{color:#fff;border-color:#fff}
-.detail-back{
-  background:none;
-  border:0;
-  color:#aaa;
-  padding:0 0 20px;
-  font-size:13px;
-}
-.detail-visual{
-  width:100%;
-  aspect-ratio:1/1;
-  background:#101010;
-  border:1px solid var(--line);
-  border-radius:12px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  margin-bottom:22px;
-}
-.detail-visual .visual-mark{font-size:70px}
-.detail-title{
-  font-size:22px;
-  font-weight:800;
-  letter-spacing:.06em;
-  margin:0 0 10px;
-}
-.detail-description{
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.6;
-  margin:0 0 25px;
-}
-.detail-label{
-  font-size:11px;
-  color:#aaa;
-  letter-spacing:.12em;
-  margin-bottom:12px;
-  display:block;
-}
-.sizes{
-  display:flex;
-  gap:9px;
-  flex-wrap:wrap;
-  margin-bottom:22px;
-}
-.size-btn{
-  min-width:48px;
-  padding:12px 14px;
-  border:1px solid #333;
-  background:#080808;
-  color:#fff;
-  border-radius:7px;
-}
-.size-btn.selected{
-  color:#000;
-  background:#fff;
-  border-color:#fff;
-}
+.product-name{display:block;font-size:12px;line-height:1.4;letter-spacing:.07em;font-weight:700}
+.product-price{display:block;margin-top:8px;font-size:12px;color:#ddd}
+.product-status{display:block;margin-top:6px;font-size:10px;color:var(--muted)}
+.heart{position:absolute;right:9px;top:9px;width:36px;height:36px;border:1px solid #444;border-radius:50%;color:#aaa;background:rgba(8,8,8,.9);font-size:18px;z-index:2;transition:background .2s,color .2s}
+.heart.active{color:#fff;border-color:#fff;background:#222}
+.detail-back{background:none;border:0;color:#aaa;padding:0 0 20px;font-size:12px;letter-spacing:.05em}
+.detail-visual{width:100%;aspect-ratio:1/1;background:linear-gradient(145deg,#151515,#080808);border:1px solid var(--line);border-radius:14px;display:flex;justify-content:center;align-items:center;margin-bottom:22px}
+.detail-visual .visual-mark{font-size:75px}
+.detail-title{font-size:22px;font-weight:800;letter-spacing:.06em;margin:0 0 12px}
+.detail-price{font-size:17px;font-weight:700;margin:0 0 14px}
+.estimate{display:block;font-size:10px;color:var(--muted);font-weight:400;margin-top:5px}
+.detail-description{color:#aaa;font-size:13px;line-height:1.7;margin:0 0 25px}
+.detail-label{font-size:11px;color:#aaa;letter-spacing:.12em;margin-bottom:12px;display:block}
+.specs{border-top:1px solid var(--line);margin:20px 0 25px}
+.spec-row{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}
+.spec-row span:first-child{color:var(--muted)}
+.spec-row span:last-child{text-align:right}
+.sizes{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
+.size-btn{min-width:48px;padding:12px 14px;border:1px solid #333;background:#080808;color:#fff;border-radius:9px;transition:all .18s}
+.size-btn.selected{color:#000;background:#fff;border-color:#fff}
 .detail-actions{display:grid;gap:10px}
-.coming-note{
-  margin-top:15px;
-  font-size:11px;
-  color:var(--muted);
-  line-height:1.5;
-}
+.action-btn,.secondary-btn,.link-btn{width:100%;border-radius:10px;padding:15px 18px;font-size:12px;letter-spacing:.06em;font-weight:700;transition:all .2s}
+.action-btn{background:#f5f5f5;color:#000;border:1px solid #f5f5f5}
+.action-btn:active{background:#ccc}
+.secondary-btn{background:#111;border:1px solid #333;color:white}
+.secondary-btn:active{background:#252525}
+.link-btn{background:none;color:white;border:1px solid #444}
+.coming-note{margin-top:15px;font-size:11px;color:var(--muted);line-height:1.7}
+.notice{padding:13px;border:1px solid #292929;background:#0b0b0b;color:#999;border-radius:9px;font-size:11px;line-height:1.6;margin-top:18px}
 .favorite-list,.cart-list{display:grid;gap:12px}
-.list-item{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:12px;
-  border:1px solid var(--line);
-  background:var(--panel);
-  border-radius:10px;
-}
-.mini-visual{
-  width:65px;
-  height:72px;
-  flex-shrink:0;
-  background:#151515;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:#444;
-  font-size:21px;
-  font-weight:900;
-}
+.list-item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);background:var(--panel);border-radius:11px}
+.mini-visual{width:65px;height:72px;flex-shrink:0;background:#151515;display:flex;align-items:center;justify-content:center;color:#444;font-size:21px;font-weight:900}
 .list-info{flex:1;min-width:0}
-.list-info strong{font-size:12px;letter-spacing:.04em}
-.list-info small{
-  display:block;
-  margin-top:6px;
-  color:var(--muted);
-  font-size:11px;
-}
-.list-button{
-  background:none;
-  border:1px solid #333;
-  color:white;
-  border-radius:7px;
-  padding:8px;
-  font-size:11px;
-}
-.quantity{
-  display:flex;
-  align-items:center;
-  gap:9px;
-  margin-top:10px;
-}
-.quantity button{
-  width:27px;
-  height:27px;
-  background:#171717;
-  border:1px solid #333;
-  color:white;
-  border-radius:6px;
-}
-.remove-btn{
-  border:0;
-  background:none;
-  color:#888;
-  font-size:11px;
-  margin-top:9px;
-  padding:0;
-}
-.profile-card{
-  border:1px solid var(--line);
-  background:var(--panel);
-  border-radius:12px;
-  padding:20px;
-}
-.profile-logo{
-  font-size:28px;
-  font-weight:900;
-  letter-spacing:.15em;
-}
-.profile-text{
-  font-size:13px;
-  line-height:1.7;
-  color:var(--muted);
-}
-nav{
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  z-index:20;
-  background:rgba(0,0,0,.94);
-  -webkit-backdrop-filter:blur(14px);
-  backdrop-filter:blur(14px);
-  border-top:1px solid var(--line);
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  padding:10px 3px calc(10px + var(--safe-bottom));
-}
-nav button{
-  background:none;
-  border:0;
-  color:#777;
-  font-size:10px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:5px;
-  padding:2px 0;
-}
+.list-info strong{font-size:11px;letter-spacing:.04em}
+.list-info small{display:block;margin-top:6px;color:var(--muted);font-size:11px;line-height:1.5}
+.list-button{background:#171717;border:1px solid #333;color:white;border-radius:8px;padding:10px;font-size:10px;white-space:nowrap}
+.remove-btn{border:0;background:none;color:#888;font-size:10px;margin-top:9px;padding:0}
+.quantity{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12px}
+.quantity button{width:29px;height:29px;background:#171717;border:1px solid #333;color:white;border-radius:7px}
+.cart-summary{margin-top:20px;padding:16px;border:1px solid var(--line);border-radius:10px;background:#0b0b0b}
+.cart-summary strong{font-size:13px}
+.cart-summary p{color:var(--muted);font-size:11px;line-height:1.6;margin:9px 0 0}
+.profile-card{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:20px}
+.profile-logo{font-size:28px;font-weight:900;letter-spacing:.15em}
+.profile-text{font-size:13px;line-height:1.7;color:var(--muted)}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:rgba(0,0,0,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:10px 3px calc(10px + var(--safe-bottom))}
+nav button{background:none;border:0;color:#777;white-space:nowrap;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:2px 0;transition:color .2s,transform .2s}
 nav button b{font-size:19px;font-weight:400}
 nav button.active{color:#fff}
-nav button:focus-visible,.link-btn:focus-visible,
-.action-btn:focus-visible,.size-btn:focus-visible{
-  outline:2px solid #fff;
-  outline-offset:3px;
-}
-@media(min-width:650px){
-  main{max-width:760px;margin:0 auto}
-  .products{grid-template-columns:repeat(3,minmax(0,1fr))}
-  nav{left:50%;right:auto;width:min(100%,760px);transform:translateX(-50%)}
-}
-@media(prefers-reduced-motion:no-preference){
-  .page.active{animation:fadeIn .2s ease}
-  @keyframes fadeIn{from{opacity:.5}to{opacity:1}}
-}
+nav button:focus-visible,.link-btn:focus-visible,.action-btn:focus-visible,.size-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(min-width:650px){main{max-width:760px;margin:0 auto}.products{grid-template-columns:repeat(3,minmax(0,1fr))}nav{left:50%;right:auto;width:min(100%,760px);transform:translateX(-50%)}}
+@media(prefers-reduced-motion:no-preference){.page.active{animation:fadeIn .2s ease}.js .hero{transition:opacity .9s ease}@keyframes fadeIn{from{opacity:.5}to{opacity:1}}}
 </style>
 </head>
 
 <body>
 <header>
   <div class="brand logo-box">
-    <img src="kv.PNG" alt="KV" decoding="async" onerror="this.parentNode.classList.add('no-logo')">
+    <img src="kv.PNG" alt="KV" decoding="async" draggable="false" onerror="this.parentNode.classList.add('no-logo')">
     <span class="logo-fallback">KAVON</span>
   </div>
   <div class="store">STORE</div>
@@ -399,19 +121,34 @@ nav button:focus-visible,.link-btn:focus-visible,
   <section id="home" class="page active">
     <div class="hero">
       <div class="hero-logo logo-box">
-        <img src="kavon.PNG" alt="KAVON" decoding="async" onerror="this.parentNode.classList.add('no-logo')">
+        <img src="kavon.PNG" alt="KAVON" decoding="async" draggable="false" onerror="this.parentNode.classList.add('no-logo')">
         <span class="logo-fallback">KAVON</span>
       </div>
       <h1>NO LIMITS.<br>ONE STYLE.</h1>
-      <p class="hero-meta">
-        <span>First collection</span>
-        <span>Summer 2027</span>
+      <div class="hero-meta">
+        <span>UNISEX STREETWEAR</span>
+        <span>FIRST DROP / 001</span>
+        <span>FIRST COLLECTION · SUMMER 2027</span>
+      </div>
+    </div>
+
+    <div class="home-drop">
+      <div class="drop-label">FIRST COLLECTION / 001</div>
+      <div class="drop-title">ПЯТЬ ПРЕДМЕТОВ.<br>ОДИН СТИЛЬ.</div>
+      <p class="home-description">
+        Пять предметов первой коллекции KAVON.
+        Каталог уже доступен для ознакомления.
+        Продажи откроются ближе к запуску.
       </p>
     </div>
-    <div class="soon">
-      <h2>COMING SOON</h2>
-      <p class="empty">Новая коллекция KAVON уже готовится.</p>
-      <button class="link-btn" type="button" data-go="catalog">Смотреть каталог</button>
+
+    <div class="home-info">
+      <h2>ABOUT KAVON</h2>
+      <p>
+        KAVON — независимый streetwear-проект.
+        Мы создаём одежду с акцентом на минимализм,
+        детали и индивидуальность. Это только начало.
+      </p>
     </div>
   </section>
 
@@ -419,6 +156,7 @@ nav button:focus-visible,.link-btn:focus-visible,
     <h2>КАТАЛОГ</h2>
     <p class="section-note">FIRST COLLECTION · SUMMER 2027</p>
     <div class="products" id="productGrid"></div>
+    <p class="coming-note">Все модели представлены для предварительного ознакомления. Цены ориентировочные.</p>
   </section>
 
   <section id="favorites" class="page">
@@ -446,13 +184,13 @@ nav button:focus-visible,.link-btn:focus-visible,
   </section>
 
   <section id="detail" class="page">
-    <button class="detail-back" type="button" onclick="backToCatalog()">← НАЗАД В КАТАЛОГ</button>
+    <button class="detail-back" type="button" onclick="backFromDetail()">← НАЗАД</button>
     <div id="detailContent"></div>
   </section>
 </main>
 
 <nav>
-  <button class="active" data-page="home" onclick="showPage('home',this)"><b>⌂</b>Главная</button>
+  <button class="active" aria-current="page" data-page="home" onclick="showPage('home',this)"><b>⌂</b>Главная</button>
   <button data-page="catalog" onclick="showPage('catalog',this)"><b>▦</b>Каталог</button>
   <button data-page="favorites" onclick="showPage('favorites',this)"><b>♡</b>Избранное</button>
   <button data-page="cart" onclick="showPage('cart',this)"><b>♧</b>Корзина</button>
@@ -460,7 +198,7 @@ nav button:focus-visible,.link-btn:focus-visible,
 </nav>
 
 <script>
-const tg = window.Telegram?.WebApp || null;
+const tg=window.Telegram?.WebApp||null;
 
 if(tg){
   try{tg.ready();tg.expand();}catch(e){}
@@ -470,48 +208,19 @@ if(tg){
   try{tg.disableVerticalSwipes();}catch(e){}
 }
 
-const products = [
-  {
-    id:"tee",
-    name:"OVERSIZED T-SHIRT",
-    mark:"K",
-    description:"Свободная футболка в минималистичном streetwear-стиле. Планируемые цвета: чёрный и светло-серый.",
-    sizes:["XS","S","M","L","XL"]
-  },
-  {
-    id:"hoodie",
-    name:"BLACK HOODIE",
-    mark:"KV",
-    description:"Чёрная кофта свободного кроя для первой коллекции KAVON.",
-    sizes:["XS","S","M","L","XL"]
-  },
-  {
-    id:"shorts",
-    name:"BAGGY SHORTS",
-    mark:"01",
-    description:"Широкие удлинённые шорты baggy в графитовом цвете.",
-    sizes:["XS","S","M","L","XL"]
-  },
-  {
-    id:"socks",
-    name:"SOCKS",
-    mark:"K.",
-    description:"Минималистичные носки в белом и чёрном цветах.",
-    sizes:["35–38","39–42","43–46"]
-  },
-  {
-    id:"bag",
-    name:"CROSSBODY BAG",
-    mark:"K",
-    description:"Компактная сумка через плечо в чёрном или сером цвете.",
-    sizes:["ONE SIZE"]
-  }
+const products=[
+  {id:"tee",name:"OVERSIZED T-SHIRT",mark:"K",price:"2 490–2 990 ₽",description:"Свободная футболка в минималистичном streetwear-стиле. Базовая модель первой коллекции KAVON с акцентом на комфорт и универсальность.",sizes:["XS","S","M","L","XL"],colors:"Чёрный, светло-серый",material:"Хлопок (планируемый состав)",fit:"Oversized",category:"Футболка"},
+  {id:"hoodie",name:"BLACK HOODIE",mark:"KV",price:"4 990–5 990 ₽",description:"Чёрная кофта свободного кроя. Минималистичный дизайн, универсальный силуэт и возможность сочетать с остальными предметами коллекции.",sizes:["XS","S","M","L","XL"],colors:"Чёрный",material:"Хлопок с добавлением полиэстера (планируемый состав)",fit:"Oversized",category:"Худи / кофта"},
+  {id:"shorts",name:"BAGGY SHORTS",mark:"01",price:"2 990–3 490 ₽",description:"Широкие удлинённые шорты baggy в графитовом цвете. Свободный силуэт для повседневных образов.",sizes:["XS","S","M","L","XL"],colors:"Графитовый",material:"Хлопковый трикотаж (планируемый состав)",fit:"Baggy",category:"Шорты"},
+  {id:"socks",name:"SOCKS",mark:"K.",price:"590–790 ₽",description:"Минималистичные носки для повседневного использования. Базовый аксессуар первой коллекции KAVON.",sizes:["35–38","39–42","43–46"],colors:"Белый, чёрный",material:"Хлопок с эластаном (планируемый состав)",fit:"Универсальная посадка",category:"Носки"},
+  {id:"bag",name:"CROSSBODY BAG",mark:"K",price:"1 990–2 490 ₽",description:"Компактная сумка через плечо. Практичный аксессуар в минималистичном стиле KAVON.",sizes:["ONE SIZE"],colors:"Чёрный, серый",material:"Синтетическая ткань (планируемый материал)",fit:"Регулируемый ремень",category:"Сумка"}
 ];
 
 function loadData(key,fallback){
   try{
     const value=localStorage.getItem(key);
-    return value?JSON.parse(value):fallback;
+    const data=value?JSON.parse(value):fallback;
+    return Array.isArray(data)?data:fallback;
   }catch(e){return fallback;}
 }
 
@@ -520,6 +229,7 @@ let cart=loadData("kavon_cart",[]);
 let currentProduct=null;
 let selectedSize=null;
 let currentPage="home";
+let previousPage="catalog";
 
 function saveData(){
   try{
@@ -529,9 +239,7 @@ function saveData(){
 }
 
 function haptic(){
-  try{
-    tg?.HapticFeedback?.selectionChanged();
-  }catch(e){}
+  try{tg?.HapticFeedback?.selectionChanged();}catch(e){}
 }
 
 function getProduct(id){
@@ -539,14 +247,24 @@ function getProduct(id){
 }
 
 function showPage(id,button){
+  const page=document.getElementById(id);
+  if(!page)return;
   currentPage=id;
+
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
+  page.classList.add("active");
 
-  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll("nav button").forEach(b=>{
+    b.classList.remove("active");
+    b.removeAttribute("aria-current");
+  });
 
-  const navButton=button||document.querySelector('nav button[data-page="'+id+'"]');
-  if(navButton)navButton.classList.add("active");
+  const tab=id==="detail"?previousPage:id;
+  const navButton=(id==="detail"?null:button)||document.querySelector('nav button[data-page="'+tab+'"]');
+  if(navButton){
+    navButton.classList.add("active");
+    navButton.setAttribute("aria-current","page");
+  }
 
   if(id==="favorites")renderFavorites();
   if(id==="cart")renderCart();
@@ -555,8 +273,8 @@ function showPage(id,button){
   haptic();
 }
 
-function backToCatalog(){
-  showPage("catalog");
+function backFromDetail(){
+  showPage(previousPage);
 }
 
 function renderProducts(){
@@ -565,17 +283,19 @@ function renderProducts(){
   grid.innerHTML=products.map(p=>`
     <article class="product">
       <button class="heart ${favorites.includes(p.id)?"active":""}"
-        aria-label="Добавить в избранное"
+        aria-label="${favorites.includes(p.id)?"Убрать из избранного":"Добавить в избранное"}"
+        aria-pressed="${favorites.includes(p.id)}"
         onclick="toggleFavorite('${p.id}',event)">
         ${favorites.includes(p.id)?"♥":"♡"}
       </button>
-      <button class="product-open" onclick="openProduct('${p.id}')">
+      <button class="product-open" onclick="openProduct('${p.id}','catalog')">
         <div class="product-visual">
           <div class="visual-mark">${p.mark}</div>
         </div>
         <div class="product-info">
           <strong class="product-name">${p.name}</strong>
-          <span class="product-status">COMING SUMMER 2027</span>
+          <span class="product-price">${p.price}</span>
+          <span class="product-status">SUMMER 2027</span>
         </div>
       </button>
     </article>
@@ -594,6 +314,7 @@ function toggleFavorite(id,event){
   saveData();
   renderProducts();
   if(currentPage==="favorites")renderFavorites();
+  if(currentPage==="detail")renderDetail();
   haptic();
 }
 
@@ -611,19 +332,21 @@ function renderFavorites(){
       <div class="mini-visual">${p.mark}</div>
       <div class="list-info">
         <strong>${p.name}</strong>
-        <small>COMING SUMMER 2027</small>
+        <small>${p.price}</small>
         <button class="remove-btn" onclick="toggleFavorite('${p.id}')">Убрать из избранного</button>
       </div>
-      <button class="list-button" onclick="openProduct('${p.id}')">Открыть</button>
+      <button class="list-button" onclick="openProduct('${p.id}','favorites')">Открыть</button>
     </div>
   `).join("")+'</div>';
 }
 
-function openProduct(id){
+function openProduct(id,source){
   currentProduct=getProduct(id);
   if(!currentProduct)return;
 
-  selectedSize=null;
+  previousPage=source||"catalog";
+  selectedSize=currentProduct.sizes.length===1?currentProduct.sizes[0]:null;
+
   renderDetail();
   showPage("detail");
 }
@@ -636,8 +359,23 @@ function renderDetail(){
     <div class="detail-visual">
       <div class="visual-mark">${p.mark}</div>
     </div>
+
     <h1 class="detail-title">${p.name}</h1>
+    <p class="detail-price">
+      ${p.price}
+      <span class="estimate">ПРЕДВАРИТЕЛЬНАЯ ЦЕНА</span>
+    </p>
+
     <p class="detail-description">${p.description}</p>
+
+    <span class="detail-label">ХАРАКТЕРИСТИКИ</span>
+    <div class="specs">
+      <div class="spec-row"><span>Категория</span><span>${p.category}</span></div>
+      <div class="spec-row"><span>Цвета</span><span>${p.colors}</span></div>
+      <div class="spec-row"><span>Материал</span><span>${p.material}</span></div>
+      <div class="spec-row"><span>Посадка</span><span>${p.fit}</span></div>
+    </div>
+
     <span class="detail-label">ВЫБЕРИ РАЗМЕР</span>
     <div class="sizes">
       ${p.sizes.map(size=>`
@@ -645,16 +383,21 @@ function renderDetail(){
           onclick="selectSize('${size}')">${size}</button>
       `).join("")}
     </div>
+
     <div class="detail-actions">
-      <button class="action-btn" disabled>СКОРО В ПРОДАЖЕ</button>
+      <button class="action-btn" onclick="addToCart('${p.id}')">
+        ДОБАВИТЬ В КОРЗИНУ
+      </button>
       <button class="secondary-btn" onclick="toggleFavorite('${p.id}')">
         ${favorites.includes(p.id)?"♥ В ИЗБРАННОМ":"♡ В ИЗБРАННОЕ"}
       </button>
     </div>
-    <p class="coming-note">
-      Первая коллекция KAVON появится летом 2027 года.
-      Сейчас покупки и оформление заказов недоступны.
-    </p>
+
+    <div class="notice">
+      Корзина сохраняет выбранные модели и размеры.
+      Оформление заказов и оплата пока недоступны.
+      Продажи откроются ближе к запуску первой коллекции.
+    </div>
   `;
 }
 
@@ -664,11 +407,48 @@ function selectSize(size){
   haptic();
 }
 
+function addToCart(id){
+  const p=getProduct(id);
+  if(!p)return;
+
+  if(!selectedSize){
+    showMessage("Сначала выбери размер.");
+    return;
+  }
+
+  const existing=cart.find(item=>item.id===id&&item.size===selectedSize);
+
+  if(existing){
+    existing.quantity+=1;
+  }else{
+    cart.push({id:id,size:selectedSize,quantity:1});
+  }
+
+  saveData();
+  showMessage("Товар добавлен в корзину.");
+  haptic();
+}
+
+function showMessage(message){
+  const old=document.getElementById("storeToast");
+  if(old)old.remove();
+
+  const toast=document.createElement("div");
+  toast.id="storeToast";
+  toast.textContent=message;
+  toast.style.cssText="position:fixed;left:20px;right:20px;bottom:calc(var(--nav-h) + var(--safe-bottom) + 22px);z-index:100;background:#f5f5f5;color:#000;padding:14px 18px;border-radius:10px;text-align:center;font-size:12px;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.4);animation:fadeIn .2s ease;";
+  document.body.appendChild(toast);
+
+  setTimeout(()=>toast.remove(),2200);
+}
+
 function renderCart(){
   const container=document.getElementById("cartList");
 
+  cart=cart.filter(item=>item&&getProduct(item.id)&&item.quantity>0);
+
   if(!cart.length){
-    container.innerHTML='<p class="empty">Корзина пока пуста. Добавление покупок откроется с запуском коллекции.</p>';
+    container.innerHTML='<p class="empty">Корзина пока пуста. Открой каталог и добавь понравившиеся модели.</p><div class="notice">Корзина пока работает как список выбранных товаров. Заказать или оплатить товары сейчас нельзя.</div>';
     return;
   }
 
@@ -676,25 +456,33 @@ function renderCart(){
     <div class="cart-list">
       ${cart.map((item,index)=>{
         const p=getProduct(item.id);
-        if(!p)return "";
         return `
           <div class="list-item">
             <div class="mini-visual">${p.mark}</div>
             <div class="list-info">
               <strong>${p.name}</strong>
-              <small>Размер: ${item.size}</small>
+              <small>${p.price}<br>Размер: ${item.size}</small>
               <div class="quantity">
-                <button onclick="changeQuantity(${index},-1)">−</button>
+                <button aria-label="Уменьшить количество" onclick="changeQuantity(${index},-1)">−</button>
                 <span>${item.quantity}</span>
-                <button onclick="changeQuantity(${index},1)">+</button>
+                <button aria-label="Увеличить количество" onclick="changeQuantity(${index},1)">+</button>
               </div>
               <button class="remove-btn" onclick="removeCartItem(${index})">Удалить</button>
+              <button class="remove-btn" onclick="openProduct('${p.id}','cart')">Открыть товар</button>
             </div>
           </div>
         `;
       }).join("")}
     </div>
-    <p class="coming-note">Это предварительный список интересующих моделей. Оформление заказов пока недоступно.</p>
+
+    <div class="cart-summary">
+      <strong>ПРЕДВАРИТЕЛЬНЫЙ СПИСОК</strong>
+      <p>
+        Здесь собраны выбранные модели KAVON.
+        Это не заказ и не покупка. Оформление и оплата
+        станут доступны после запуска продаж.
+      </p>
+    </div>
   `;
 }
 
@@ -711,6 +499,7 @@ function removeCartItem(index){
   cart.splice(index,1);
   saveData();
   renderCart();
+  haptic();
 }
 
 function updateProfile(){
@@ -723,17 +512,20 @@ function updateProfile(){
   }
 }
 
-document.querySelectorAll("[data-go]").forEach(el=>{
-  el.addEventListener("click",()=>{
-    showPage(el.getAttribute("data-go"));
-  });
-});
-
 document.querySelectorAll(".logo-box img").forEach(img=>{
   if(img.complete&&img.naturalWidth===0){
     img.parentNode.classList.add("no-logo");
   }
 });
+
+(function(){
+  const hero=document.querySelector(".hero");
+  const img=document.querySelector(".hero-logo img");
+  let shown=false;
+  function reveal(){if(shown)return;shown=true;if(hero)hero.classList.add("ready");}
+  if(!img||img.complete){reveal();}
+  else{img.addEventListener("load",reveal);img.addEventListener("error",reveal);setTimeout(reveal,1500);}
+})();
 
 renderProducts();
 renderFavorites();
