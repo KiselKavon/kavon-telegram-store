@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -48,7 +49,7 @@ background:var(--bg);border-bottom:1px solid var(--line);
 transition:background .3s,border-color .3s
 }
 .brand{height:28px;display:flex;align-items:center;background:var(--bg)}
-.brand img{height:28px;width:auto;display:block;background:var(--bg)}
+.brand img{height:28px;width:auto;display:block;background:transparent}
 .store{font-size:12px;letter-spacing:.32em;margin-right:-.32em;color:var(--muted);font-weight:600}
 .logo-fallback{display:none;font-weight:900;letter-spacing:.2em}
 .no-logo img{display:none}
@@ -57,11 +58,6 @@ transition:background .3s,border-color .3s
 html[data-theme="light"] header{background:#fff}
 html[data-theme="light"] .brand,
 html[data-theme="light"] .hero-logo{background:#fff}
-html[data-theme="light"] .brand img,
-html[data-theme="light"] .hero-logo img{
-background:#fff;
-mix-blend-mode:multiply
-}
 html[data-theme="light"] .logo-fallback{color:#111}
 main{padding:0 20px 20px}
 .page{display:none;padding-top:22px}
@@ -78,7 +74,7 @@ text-align:center;padding:45px 0 35px;border-bottom:1px solid var(--line)
 .hero.ready>:nth-child(2){animation-delay:.12s}
 .hero.ready>:nth-child(3){animation-delay:.24s}
 .hero-logo{width:min(74vw,320px);display:flex;justify-content:center;background:var(--bg)}
-.hero-logo img{width:100%;height:auto;display:block;background:var(--bg)}
+.hero-logo img{width:100%;height:auto;display:block;background:transparent}
 .hero-logo .logo-fallback{font-size:34px}
 .hero h1{margin:34px 0 0;font-size:clamp(25px,7vw,36px);line-height:1.12;font-weight:800;letter-spacing:.04em}
 .hero-meta{margin:20px 0 0;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--muted);letter-spacing:.13em}
@@ -151,7 +147,7 @@ h2{margin:0 0 20px;font-size:21px;letter-spacing:.06em}
 .profile-text{font-size:13px;line-height:1.7;color:var(--muted)}
 .profile-divider{height:1px;background:var(--line);margin:20px 0}
 .profile-section-title{font-size:11px;letter-spacing:.15em;color:var(--muted);margin:0 0 12px}
-.theme-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.theme-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .theme-option{padding:14px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font-size:12px;font-weight:700}
 .theme-option.selected{border-color:var(--text);box-shadow:inset 0 0 0 1px var(--text)}
 .theme-preview{display:block;width:100%;height:28px;border-radius:5px;margin-bottom:9px;border:1px solid var(--line)}
@@ -163,6 +159,34 @@ h2{margin:0 0 20px;font-size:21px;letter-spacing:.06em}
 .settings-row:last-child{border-bottom:0}
 .settings-row span{color:var(--muted)}
 .settings-button{margin-top:18px}
+
+/* Социальные сети */
+.social-section{
+padding:30px 0 20px;
+border-top:1px solid var(--line);
+margin-top:25px;
+}
+.social-title{
+font-size:11px;
+letter-spacing:.2em;
+color:var(--muted);
+margin-bottom:18px;
+}
+.social-links{display:flex;gap:14px}
+.social-link{
+width:52px;height:52px;
+display:flex;align-items:center;justify-content:center;
+border:1px solid var(--line);
+border-radius:14px;
+color:var(--text);
+background:var(--panel);
+text-decoration:none;
+transition:transform .2s,background .2s;
+}
+.social-link:active{transform:scale(.9)}
+.social-link svg{width:23px;height:23px;fill:currentColor}
+.social-link.disabled{opacity:.35;cursor:default;pointer-events:none}
+
 nav{
 position:fixed;bottom:0;left:0;right:0;z-index:20;
 background:var(--nav-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
@@ -194,7 +218,7 @@ nav button:focus-visible,.link-btn:focus-visible,.action-btn:focus-visible,.size
 <body>
 <header>
   <div class="brand logo-box">
-    <img src="kv.PNG" alt="KV" decoding="async" draggable="false" onerror="this.parentNode.classList.add('no-logo')">
+    <img id="headerLogo" src="kv.PNG" alt="KV" decoding="async" draggable="false" onerror="this.parentNode.classList.add('no-logo')">
     <span class="logo-fallback">KAVON</span>
   </div>
   <div class="store">STORE</div>
@@ -204,7 +228,7 @@ nav button:focus-visible,.link-btn:focus-visible,.action-btn:focus-visible,.size
 <section id="home" class="page active">
   <div class="hero">
     <div class="hero-logo logo-box">
-      <img src="kavon.PNG" alt="KAVON" decoding="async" draggable="false" onerror="this.parentNode.classList.add('no-logo')">
+      <img id="heroLogo" src="kavon.PNG" alt="KAVON" decoding="async" draggable="false" onerror="this.parentNode.classList.add('no-logo')">
       <span class="logo-fallback">KAVON</span>
     </div>
     <h1>NO LIMITS.<br>ONE STYLE.</h1>
@@ -214,6 +238,7 @@ nav button:focus-visible,.link-btn:focus-visible,.action-btn:focus-visible,.size
       <span>FIRST COLLECTION · SUMMER 2027</span>
     </div>
   </div>
+
   <div class="home-drop">
     <div class="drop-label">FIRST COLLECTION / 001</div>
     <div class="drop-title">ПЯТЬ ПРЕДМЕТОВ.<br>ОДИН СТИЛЬ.</div>
@@ -223,6 +248,7 @@ nav button:focus-visible,.link-btn:focus-visible,.action-btn:focus-visible,.size
       Продажи откроются ближе к запуску.
     </p>
   </div>
+
   <div class="home-info">
     <h2>ABOUT KAVON</h2>
     <p>
@@ -230,6 +256,37 @@ nav button:focus-visible,.link-btn:focus-visible,.action-btn:focus-visible,.size
       Мы создаём одежду с акцентом на минимализм,
       детали и индивидуальность. Это только начало.
     </p>
+  </div>
+
+  <div class="social-section">
+    <div class="social-title">FOLLOW KAVON</div>
+    <div class="social-links">
+      <a class="social-link"
+         href="https://www.tiktok.com/@kavonreal"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="KAVON TikTok">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19.6 7.2a6.8 6.8 0 0 1-4.1-1.4v8.1a6.3 6.3 0 1 1-6.3-6.3c.4 0 .8 0 1.2.1v3.3a3 3 0 1 0 2.1 2.9V2.5h3.1a6.8 6.8 0 0 0 4 4.1v.6z"/>
+        </svg>
+      </a>
+
+      <a class="social-link disabled"
+         aria-label="Instagram скоро"
+         aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/>
+        </svg>
+      </a>
+
+      <a class="social-link disabled"
+         aria-label="Telegram скоро"
+         aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21.8 3.2 18.5 20c-.2 1.2-.9 1.5-1.9.9l-5.3-3.9-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.4 9.8-8.9c.4-.4-.1-.6-.6-.2L5.2 13.2 0 11.6c-1.1-.3-1.1-1 .2-1.5L20.4 2.3c.9-.3 1.7.2 1.4.9z"/>
+        </svg>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -263,26 +320,31 @@ nav button:focus-visible,.link-btn:focus-visible,.action-btn:focus-visible,.size
     <p class="profile-text" id="telegramUser">Добро пожаловать в KAVON STORE.</p>
 
     <div class="profile-divider"></div>
-    <div class="profile-section-title">ОФОРМЛЕНИЕ ПРИЛОЖЕНИЯ</div>
-
-    <div class="theme-options">
-      <button class="theme-option" id="darkThemeBtn" onclick="setTheme('dark')">
-        <span class="theme-preview dark"></span>
-        ЧЁРНАЯ ТЕМА
-      </button>
-      <button class="theme-option" id="lightThemeBtn" onclick="setTheme('light')">
-        <span class="theme-preview light"></span>
-        БЕЛАЯ ТЕМА
-      </button>
-    </div>
-
     <button class="secondary-btn settings-button" onclick="toggleSettings()">⚙ НАСТРОЙКИ</button>
 
     <div class="settings-panel" id="settingsPanel">
       <div class="profile-section-title">НАСТРОЙКИ</div>
-      <div class="settings-row"><strong>Текущая тема</strong><span id="currentThemeLabel">Чёрная</span></div>
-      <div class="settings-row"><strong>Версия приложения</strong><span>1.1</span></div>
-      <div class="settings-row"><strong>Статус магазина</strong><span>Скоро запуск</span></div>
+      <div class="settings-row">
+        <strong>Текущая тема</strong>
+        <span id="currentThemeLabel">Чёрная</span>
+      </div>
+      <div class="profile-section-title" style="margin-top:18px">ОФОРМЛЕНИЕ ПРИЛОЖЕНИЯ</div>
+      <div class="theme-options">
+        <button class="theme-option" id="darkThemeBtn" onclick="setTheme('dark')">
+          <span class="theme-preview dark"></span>
+          ЧЁРНАЯ ТЕМА
+        </button>
+        <button class="theme-option" id="lightThemeBtn" onclick="setTheme('light')">
+          <span class="theme-preview light"></span>
+          БЕЛАЯ ТЕМА
+        </button>
+      </div>
+      <div class="settings-row" style="margin-top:12px">
+        <strong>Версия приложения</strong><span>1.1</span>
+      </div>
+      <div class="settings-row">
+        <strong>Статус магазина</strong><span>Скоро запуск</span>
+      </div>
       <button class="link-btn" style="margin-top:14px" onclick="setTheme('dark')">СБРОСИТЬ ОФОРМЛЕНИЕ</button>
     </div>
   </div>
@@ -312,7 +374,6 @@ if(tg){
   try{tg.BackButton.onClick(backFromDetail);}catch(e){}
 }
 
-/* Makes :active work on iOS for every element, not only buttons */
 document.addEventListener("touchstart",function(){},{passive:true});
 
 const MAX_QTY=9;
@@ -359,6 +420,19 @@ function setTheme(theme,silent){
 
   document.documentElement.dataset.theme=theme;
   try{localStorage.setItem("kavon_theme",theme);}catch(e){}
+
+  const headerLogo=document.getElementById("headerLogo");
+  const heroLogo=document.getElementById("heroLogo");
+
+  if(headerLogo){
+    headerLogo.parentNode.classList.remove("no-logo");
+    headerLogo.src=theme==="light"?"kv2.PNG":"kv.PNG";
+  }
+
+  if(heroLogo){
+    heroLogo.parentNode.classList.remove("no-logo");
+    heroLogo.src=theme==="light"?"kavon2.PNG":"kavon.PNG";
+  }
 
   document.getElementById("darkThemeBtn").classList.toggle("selected",theme==="dark");
   document.getElementById("lightThemeBtn").classList.toggle("selected",theme==="light");
@@ -681,10 +755,6 @@ function updateProfile(){
     target.textContent=name?"Пользователь: "+name:"Добро пожаловать в KAVON STORE.";
   }
 }
-
-document.querySelectorAll(".logo-box img").forEach(img=>{
-  if(img.complete&&img.naturalWidth===0)img.parentNode.classList.add("no-logo");
-});
 
 (function(){
   const hero=document.querySelector(".hero");
