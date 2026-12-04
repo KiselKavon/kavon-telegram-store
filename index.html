@@ -9,226 +9,779 @@
 <title>KAVON STORE</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
-document.documentElement.className+=' js';
-try{
-  var t=localStorage.getItem('kavon_theme');
-  if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;
-}catch(e){}
+document.documentElement.className += ' js';
+try {
+  const savedTheme = localStorage.getItem('kavon_theme');
+  if (savedTheme === 'light' || savedTheme === 'dark') {
+    document.documentElement.dataset.theme = savedTheme;
+  }
+} catch(e) {}
 </script>
+
 <style>
-:root{
---bg:#000;--text:#f5f5f5;--muted:#858585;--line:#222;
---panel:#0b0b0b;--visual:#151515;--nav-bg:rgba(0,0,0,.94);
---button-bg:#f5f5f5;--button-text:#000;--nav-h:64px;
---ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);
---safe-top:calc(max(env(safe-area-inset-top,0px),var(--tg-safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,0px));
---safe-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--tg-safe-area-inset-bottom,0px)) + var(--tg-content-safe-area-inset-bottom,0px))
-}
-html[data-theme="light"]{
---bg:#fff;--text:#111;--muted:#777;--line:#e5e5e5;
---panel:#fff;--visual:#f5f5f5;--nav-bg:rgba(255,255,255,.96);
---button-bg:#111;--button-text:#fff;color-scheme:light
-}
-*{box-sizing:border-box}
-html{color-scheme:dark;background:var(--bg);-webkit-text-size-adjust:100%;overscroll-behavior:none;transition:background .3s}
-body{
-margin:0;background:var(--bg);color:var(--text);
-font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
-min-height:100vh;min-height:100dvh;
-padding-bottom:calc(var(--nav-h) + var(--safe-bottom) + 12px);
--webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
-transition:background .3s,color .3s
-}
-button{font-family:inherit;touch-action:manipulation;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .4s var(--spring),filter .2s,background-color .2s,color .2s,border-color .2s}
-button:active{transform:scale(.95);filter:brightness(.86);transition-duration:.08s}
-header{
-position:sticky;top:0;z-index:20;
-padding:calc(var(--safe-top) + 14px) 20px 14px;
-display:flex;justify-content:space-between;align-items:center;
-background:var(--bg);border-bottom:1px solid var(--line);
-transition:background .3s,border-color .3s
+:root {
+  --bg:#000;
+  --text:#f5f5f5;
+  --muted:#858585;
+  --line:#222;
+  --panel:#0b0b0b;
+  --visual:#151515;
+  --nav-bg:rgba(0,0,0,.94);
+  --button-bg:#f5f5f5;
+  --button-text:#000;
+  --nav-h:64px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --safe-top:calc(max(env(safe-area-inset-top,0px),var(--tg-safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,0px));
+  --safe-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--tg-safe-area-inset-bottom,0px)) + var(--tg-content-safe-area-inset-bottom,0px));
 }
 
-/* Логотип в шапке */
-.brand{
-width:28px;height:28px;
-display:flex;align-items:center;justify-content:center;
-background:var(--bg);flex-shrink:0
+html[data-theme="light"] {
+  --bg:#fff;
+  --text:#111;
+  --muted:#777;
+  --line:#e5e5e5;
+  --panel:#fff;
+  --visual:#f5f5f5;
+  --nav-bg:rgba(255,255,255,.96);
+  --button-bg:#111;
+  --button-text:#fff;
+  color-scheme:light;
 }
-.brand img{
-width:28px;height:28px;
-object-fit:contain;display:block;background:transparent;
-opacity:1;transition:opacity .3s ease
+
+* {box-sizing:border-box}
+
+html {
+  color-scheme:dark;
+  background:var(--bg);
+  -webkit-text-size-adjust:100%;
+  overscroll-behavior:none;
+  transition:background .3s;
 }
-.store{font-size:12px;letter-spacing:.32em;margin-right:-.32em;color:var(--muted);font-weight:600}
-.logo-fallback{display:none;font-weight:900;letter-spacing:.2em}
-.no-logo img{display:none}
-.no-logo .logo-fallback{display:block}
-.logo-box img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
-.logo-box img:not([src]){visibility:hidden}
-html[data-theme="light"] header{background:#fff}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  min-height:100vh;
+  min-height:100dvh;
+  padding-bottom:calc(var(--nav-h) + var(--safe-bottom) + 12px);
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .3s,color .3s;
+}
+
+button {
+  font-family:inherit;
+  touch-action:manipulation;
+  cursor:pointer;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+  transition:transform .4s var(--spring),filter .2s,background-color .2s,color .2s,border-color .2s;
+}
+
+button:active {
+  transform:scale(.95);
+  filter:brightness(.86);
+  transition-duration:.08s;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:20;
+  padding:calc(var(--safe-top) + 14px) 20px 14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+  transition:background .3s,border-color .3s;
+}
+
+.brand {
+  width:28px;
+  height:28px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--bg);
+  flex-shrink:0;
+}
+
+.brand img {
+  width:28px;
+  height:28px;
+  object-fit:contain;
+  display:block;
+  background:transparent;
+  opacity:1;
+  transition:opacity .3s ease;
+}
+
+.store {
+  font-size:12px;
+  letter-spacing:.32em;
+  margin-right:-.32em;
+  color:var(--muted);
+  font-weight:600;
+}
+
+.logo-fallback {
+  display:none;
+  font-weight:900;
+  letter-spacing:.2em;
+}
+
+.no-logo img {display:none}
+.no-logo .logo-fallback {display:block}
+
+.logo-box img {
+  -webkit-touch-callout:none;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+
+html[data-theme="light"] header {background:#fff}
 html[data-theme="light"] .brand,
-html[data-theme="light"] .hero-logo{background:#fff}
-html[data-theme="light"] .logo-fallback{color:#111}
+html[data-theme="light"] .hero-logo {background:#fff}
+html[data-theme="light"] .logo-fallback {color:#111}
 
-main{padding:0 20px 20px}
-.page{display:none;padding-top:22px}
-.page.active{display:block;animation:fadeIn .28s var(--ease)}
-#home{padding-top:0}
-.page>h2{display:flex;align-items:center;gap:14px}
-.page>h2::after{content:"";flex:1;height:1px;background:var(--line)}
-.hero{
-min-height:55vh;min-height:55dvh;
-display:flex;flex-direction:column;align-items:center;justify-content:center;
-text-align:center;padding:45px 0 35px;border-bottom:1px solid var(--line)
-}
-.js .hero{opacity:0;transition:opacity .9s ease}
-.js .hero.ready{opacity:1}
-.hero.ready>*{animation:rise .8s var(--ease) backwards}
-.hero.ready>:nth-child(2){animation-delay:.12s}
-.hero.ready>:nth-child(3){animation-delay:.24s}
+main {padding:0 20px 20px}
+.page {display:none;padding-top:22px}
+.page.active {display:block;animation:fadeIn .28s var(--ease)}
+#home {padding-top:0}
 
-/* Логотип на главной — одинаковая область для обеих тем */
-.hero-logo{
-width:min(74vw,320px);
-height:65px;
-display:flex;align-items:center;justify-content:center;
-background:var(--bg)
+.page>h2 {
+  display:flex;
+  align-items:center;
+  gap:14px;
 }
-.hero-logo img{
-width:100%;height:100%;
-object-fit:contain;display:block;background:transparent;
-opacity:1;transition:opacity .3s ease
-}
-.hero-logo .logo-fallback{font-size:34px}
 
-.hero h1{margin:34px 0 0;font-size:clamp(25px,7vw,36px);line-height:1.12;font-weight:800;letter-spacing:.04em;text-wrap:balance}
-.hero-meta{margin:20px 0 0;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--muted);letter-spacing:.13em}
-.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.js .reveal.in{opacity:1;transform:none}
-.home-info{padding:30px 0 8px}
-.home-info h2{margin:0 0 13px;font-size:15px;letter-spacing:.2em}
-.home-info p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
-.home-drop{padding:28px 0;border-bottom:1px solid var(--line)}
-.drop-label{color:var(--muted);font-size:10px;letter-spacing:.2em;margin-bottom:12px}
-.drop-title{font-size:17px;font-weight:700;letter-spacing:.08em;line-height:1.5}
-.home-description{color:var(--muted);font-size:13px;line-height:1.8;margin:12px 0 0}
-h2{margin:0 0 20px;font-size:21px;letter-spacing:.06em}
-.section-note{margin:-10px 0 20px;color:var(--muted);font-size:12px;line-height:1.5}
-.empty{color:var(--muted);line-height:1.7;font-size:13px;padding:26px 20px;border:1px dashed var(--line);border-radius:12px;text-align:center}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.product{position:relative;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .25s,transform .4s var(--spring),filter .2s,background .3s}
-.product:active{transform:scale(.97);filter:brightness(.92);transition-duration:.08s}
-.product-open{width:100%;padding:0;background:none;border:0;color:inherit;text-align:left}
-.product-open:active{transform:none;filter:none}
-.product-visual{aspect-ratio:4/4.7;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,var(--visual),var(--panel));border-bottom:1px solid var(--line);padding:15px;overflow:hidden}
-.visual-mark{font-size:clamp(25px,8vw,42px);font-weight:900;letter-spacing:-.08em;color:var(--muted);text-align:center;opacity:.5;transition:transform .5s var(--ease),opacity .3s}
-.product:active .visual-mark{transform:scale(1.08);opacity:.7}
-.visual-mark.small{font-size:25px;letter-spacing:.12em}
-.product-info{padding:13px 12px 14px}
-.product-name{display:block;font-size:12px;line-height:1.4;letter-spacing:.07em;font-weight:700}
-.product-price{display:block;margin-top:8px;font-size:12px;color:var(--text);font-variant-numeric:tabular-nums}
-.product-status{display:block;margin-top:6px;font-size:10px;color:var(--muted);letter-spacing:.08em}
-.heart{position:absolute;right:9px;top:9px;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;color:var(--text);background:var(--panel);font-size:18px;z-index:2}
-.heart:active{transform:scale(.82)}
-.heart.active{color:#e44;border-color:#e44}
-.heart.pop,.size-btn.pop,.action-btn.done{animation:pop .4s var(--ease)}
-.detail-back{background:none;border:0;color:var(--muted);padding:6px 0 20px;font-size:12px;letter-spacing:.05em}
-.detail-visual{width:100%;aspect-ratio:1/1;background:linear-gradient(145deg,var(--visual),var(--panel));border:1px solid var(--line);border-radius:16px;display:flex;justify-content:center;align-items:center;margin-bottom:22px}
-.detail-visual .visual-mark{font-size:75px}
-.detail-title{font-size:22px;font-weight:800;letter-spacing:.06em;margin:0 0 12px;text-wrap:balance}
-.detail-price{font-size:17px;font-weight:700;margin:0 0 14px;font-variant-numeric:tabular-nums}
-.estimate{display:block;font-size:10px;color:var(--muted);font-weight:400;margin-top:5px;letter-spacing:.08em}
-.detail-description{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 25px}
-.detail-label{font-size:11px;color:var(--muted);letter-spacing:.12em;margin-bottom:12px;display:block}
-.specs{border-top:1px solid var(--line);margin:20px 0 25px}
-.spec-row{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}
-.spec-row span:first-child{color:var(--muted)}
-.spec-row span:last-child{text-align:right}
-.sizes{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
-.size-btn{min-width:50px;min-height:46px;padding:12px 14px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px}
-.size-btn.selected{color:var(--button-text);background:var(--button-bg);border-color:var(--button-bg)}
-.detail-actions{display:grid;gap:10px}
-.action-btn,.secondary-btn,.link-btn{width:100%;min-height:50px;border-radius:12px;padding:15px 18px;font-size:12px;letter-spacing:.06em;font-weight:700}
-.action-btn{background:var(--button-bg);color:var(--button-text);border:1px solid var(--button-bg)}
-.secondary-btn{background:var(--panel);border:1px solid var(--line);color:var(--text)}
-.link-btn{background:none;color:var(--text);border:1px solid var(--line)}
-.coming-note{margin-top:15px;font-size:11px;color:var(--muted);line-height:1.7}
-.notice{padding:13px 14px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:10px;font-size:11px;line-height:1.6;margin-top:18px}
-.favorite-list,.cart-list{display:grid;gap:12px}
-.list-item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);background:var(--panel);border-radius:13px;transition:background .25s,border-color .25s,transform .4s var(--spring),filter .2s}
-.cart-item-clickable{cursor:pointer;-webkit-user-select:none;user-select:none}
-.cart-item-clickable:active{transform:scale(.985);filter:brightness(.92);transition-duration:.08s}
-.mini-visual{width:65px;height:72px;flex-shrink:0;background:var(--visual);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:21px;font-weight:900}
-.list-info{flex:1;min-width:0}
-.list-info strong{font-size:11px;letter-spacing:.04em}
-.list-info small{display:block;margin-top:6px;color:var(--muted);font-size:11px;line-height:1.5}
-.list-button{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:12px 14px;font-size:10px;white-space:nowrap}
-.remove-btn{border:0;background:none;color:var(--muted);font-size:10px;margin-top:9px;padding:4px 0}
-.quantity{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:12px;font-variant-numeric:tabular-nums}
-.quantity button{width:34px;height:34px;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:9px}
-.cart-summary{margin-top:20px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
-.cart-summary strong{font-size:13px}
-.cart-summary p{color:var(--muted);font-size:11px;line-height:1.6;margin:9px 0 0}
-.enter .product,.enter .list-item,.enter .cart-summary{animation:rise .5s var(--ease) backwards;animation-delay:calc(var(--i,0) * 55ms)}
-.profile-card{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:20px;transition:background .3s}
-.profile-logo{font-size:28px;font-weight:900;letter-spacing:.15em}
-.profile-text{font-size:13px;line-height:1.7;color:var(--muted)}
-.profile-divider{height:1px;background:var(--line);margin:20px 0}
-.profile-section-title{font-size:11px;letter-spacing:.15em;color:var(--muted);margin:0 0 12px}
-.theme-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.theme-option{padding:14px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font-size:12px;font-weight:700}
-.theme-option.selected{border-color:var(--text);box-shadow:inset 0 0 0 1px var(--text)}
-.theme-preview{display:block;width:100%;height:28px;border-radius:6px;margin-bottom:9px;border:1px solid var(--line)}
-.theme-preview.dark{background:#000}
-.theme-preview.light{background:#fff}
-.settings-panel{display:none;margin-top:15px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
-.settings-panel.open{display:block;animation:rise .3s var(--ease)}
-.settings-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}
-.settings-row:last-child{border-bottom:0}
-.settings-row span{color:var(--muted)}
-.settings-button{margin-top:18px}
-.social-section{padding:30px 0 20px;border-top:1px solid var(--line);margin-top:25px}
-.social-title{font-size:11px;letter-spacing:.2em;color:var(--muted);margin-bottom:18px}
-.social-links{display:flex;gap:14px}
-.social-link{width:54px;height:54px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:16px;color:var(--text);background:var(--panel);text-decoration:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:transform .4s var(--spring),filter .2s,border-color .2s}
-.social-link:active{transform:scale(.88);filter:brightness(.85);transition-duration:.08s}
-.social-link svg{width:23px;height:23px;fill:currentColor}
-.social-link.disabled{opacity:.35;cursor:default;pointer-events:none}
-nav{
-position:fixed;bottom:0;left:0;right:0;z-index:20;
-background:var(--nav-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-border-top:1px solid var(--line);display:grid;
-grid-template-columns:repeat(5,minmax(0,1fr));
-padding:10px 3px calc(10px + var(--safe-bottom));
-transition:background .3s,border-color .3s
+.page>h2::after {
+  content:"";
+  flex:1;
+  height:1px;
+  background:var(--line);
 }
-nav button{position:relative;background:none;border:0;color:var(--muted);white-space:nowrap;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:2px 0}
-nav button::before{content:"";position:absolute;top:-10px;left:50%;width:20px;height:2px;border-radius:2px;background:var(--text);transform:translateX(-50%) scaleX(0);transition:transform .35s var(--ease)}
-nav button.active::before{transform:translateX(-50%) scaleX(1)}
-nav button:active{transform:scale(.9);filter:none;opacity:.7}
-nav button b{font-size:19px;font-weight:400;transition:transform .35s var(--spring)}
-nav button.active{color:var(--text)}
-nav button.active b{transform:translateY(-1px) scale(1.1)}
-nav button b.bump{animation:bump .45s var(--ease)}
-nav button:focus-visible,.link-btn:focus-visible,.action-btn:focus-visible,.size-btn:focus-visible{outline:2px solid var(--text);outline-offset:3px}
-#storeToast{position:fixed;left:20px;right:20px;bottom:calc(var(--nav-h) + var(--safe-bottom) + 22px);z-index:100;background:var(--button-bg);color:var(--button-text);padding:14px 18px;border-radius:12px;text-align:center;font-size:12px;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.2);animation:toastIn .3s var(--spring)}
-#storeToast.out{animation:toastOut .22s ease forwards}
-@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes toastIn{from{opacity:0;transform:translateY(15px) scale(.97)}to{opacity:1;transform:none}}
-@keyframes toastOut{to{opacity:0;transform:translateY(10px)}}
-@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
-@keyframes bump{0%{scale:1}40%{scale:1.4}100%{scale:1}}
-@media(hover:hover){.product:hover{transform:translateY(-3px)}}
-@media(min-width:650px){main{max-width:760px;margin:0 auto}.products{grid-template-columns:repeat(3,minmax(0,1fr))}nav{left:50%;right:auto;width:min(100%,760px);transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero {
+  min-height:55vh;
+  min-height:55dvh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:45px 0 35px;
+  border-bottom:1px solid var(--line);
+}
+
+.js .hero {
+  opacity:0;
+  transition:opacity .9s ease;
+}
+
+.js .hero.ready {opacity:1}
+
+.hero.ready>* {
+  animation:rise .8s var(--ease) backwards;
+}
+
+.hero.ready>:nth-child(2) {animation-delay:.12s}
+.hero.ready>:nth-child(3) {animation-delay:.24s}
+
+.hero-logo {
+  width:min(74vw,320px);
+  height:65px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--bg);
+}
+
+.hero-logo img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+  background:transparent;
+  opacity:1;
+  transition:opacity .3s ease;
+}
+
+.hero-logo .logo-fallback {font-size:34px}
+
+.hero h1 {
+  margin:34px 0 0;
+  font-size:clamp(25px,7vw,36px);
+  line-height:1.12;
+  font-weight:800;
+  letter-spacing:.04em;
+  text-wrap:balance;
+}
+
+.hero-meta {
+  margin:20px 0 0;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  font-size:12px;
+  color:var(--muted);
+  letter-spacing:.13em;
+}
+
+.js .reveal {
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity .7s var(--ease),transform .7s var(--ease);
+}
+
+.js .reveal.in {
+  opacity:1;
+  transform:none;
+}
+
+.home-info {padding:30px 0 8px}
+.home-info h2 {margin:0 0 13px;font-size:15px;letter-spacing:.2em}
+.home-info p {margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+.home-drop {padding:28px 0;border-bottom:1px solid var(--line)}
+.drop-label {color:var(--muted);font-size:10px;letter-spacing:.2em;margin-bottom:12px}
+.drop-title {font-size:17px;font-weight:700;letter-spacing:.08em;line-height:1.5}
+.home-description {color:var(--muted);font-size:13px;line-height:1.8;margin:12px 0 0}
+
+h2 {margin:0 0 20px;font-size:21px;letter-spacing:.06em}
+.section-note {margin:-10px 0 20px;color:var(--muted);font-size:12px;line-height:1.5}
+
+.empty {
+  color:var(--muted);
+  line-height:1.7;
+  font-size:13px;
+  padding:26px 20px;
+  border:1px dashed var(--line);
+  border-radius:12px;
+  text-align:center;
+}
+
+.products {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.product {
+  position:relative;
+  min-width:0;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
+  transition:border-color .25s,transform .4s var(--spring),filter .2s,background .3s;
+}
+
+.product:active {
+  transform:scale(.97);
+  filter:brightness(.92);
+  transition-duration:.08s;
+}
+
+.product-open {
+  width:100%;
+  padding:0;
+  background:none;
+  border:0;
+  color:inherit;
+  text-align:left;
+}
+
+.product-open:active {transform:none;filter:none}
+
+.product-visual {
+  aspect-ratio:4/4.7;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(145deg,var(--visual),var(--panel));
+  border-bottom:1px solid var(--line);
+  padding:15px;
+  overflow:hidden;
+}
+
+.visual-mark {
+  font-size:clamp(25px,8vw,42px);
+  font-weight:900;
+  letter-spacing:-.08em;
+  color:var(--muted);
+  text-align:center;
+  opacity:.5;
+  transition:transform .5s var(--ease),opacity .3s;
+}
+
+.product:active .visual-mark {
+  transform:scale(1.08);
+  opacity:.7;
+}
+
+.product-info {padding:13px 12px 14px}
+.product-name {display:block;font-size:12px;line-height:1.4;letter-spacing:.07em;font-weight:700}
+.product-price {display:block;margin-top:8px;font-size:12px;color:var(--text);font-variant-numeric:tabular-nums}
+.product-status {display:block;margin-top:6px;font-size:10px;color:var(--muted);letter-spacing:.08em}
+
+.heart {
+  position:absolute;
+  right:9px;
+  top:9px;
+  width:40px;
+  height:40px;
+  border:1px solid var(--line);
+  border-radius:50%;
+  color:var(--text);
+  background:var(--panel);
+  font-size:18px;
+  z-index:2;
+}
+
+.heart.active {color:#e44;border-color:#e44}
+.heart:active {transform:scale(.82)}
+.heart.pop,.size-btn.pop,.action-btn.done {animation:pop .4s var(--ease)}
+
+.detail-back {
+  background:none;
+  border:0;
+  color:var(--muted);
+  padding:6px 0 20px;
+  font-size:12px;
+  letter-spacing:.05em;
+}
+
+.detail-visual {
+  width:100%;
+  aspect-ratio:1/1;
+  background:linear-gradient(145deg,var(--visual),var(--panel));
+  border:1px solid var(--line);
+  border-radius:16px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin-bottom:22px;
+}
+
+.detail-visual .visual-mark {font-size:75px}
+.detail-title {font-size:22px;font-weight:800;letter-spacing:.06em;margin:0 0 12px;text-wrap:balance}
+.detail-price {font-size:17px;font-weight:700;margin:0 0 14px;font-variant-numeric:tabular-nums}
+.estimate {display:block;font-size:10px;color:var(--muted);font-weight:400;margin-top:5px;letter-spacing:.08em}
+.detail-description {color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 25px}
+.detail-label {font-size:11px;color:var(--muted);letter-spacing:.12em;margin-bottom:12px;display:block}
+.specs {border-top:1px solid var(--line);margin:20px 0 25px}
+.spec-row {display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}
+.spec-row span:first-child {color:var(--muted)}
+.spec-row span:last-child {text-align:right}
+
+.sizes {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+
+.size-btn {
+  min-width:50px;
+  min-height:46px;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  background:var(--panel);
+  color:var(--text);
+  border-radius:10px;
+}
+
+.size-btn.selected {
+  color:var(--button-text);
+  background:var(--button-bg);
+  border-color:var(--button-bg);
+}
+
+.detail-actions {display:grid;gap:10px}
+
+.action-btn,.secondary-btn,.link-btn {
+  width:100%;
+  min-height:50px;
+  border-radius:12px;
+  padding:15px 18px;
+  font-size:12px;
+  letter-spacing:.06em;
+  font-weight:700;
+}
+
+.action-btn {
+  background:var(--button-bg);
+  color:var(--button-text);
+  border:1px solid var(--button-bg);
+}
+
+.secondary-btn {
+  background:var(--panel);
+  border:1px solid var(--line);
+  color:var(--text);
+}
+
+.link-btn {
+  background:none;
+  color:var(--text);
+  border:1px solid var(--line);
+}
+
+.coming-note {margin-top:15px;font-size:11px;color:var(--muted);line-height:1.7}
+
+.notice {
+  padding:13px 14px;
+  border:1px solid var(--line);
+  background:var(--panel);
+  color:var(--muted);
+  border-radius:10px;
+  font-size:11px;
+  line-height:1.6;
+  margin-top:18px;
+}
+
+.favorite-list,.cart-list {display:grid;gap:12px}
+
+.list-item {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  border:1px solid var(--line);
+  background:var(--panel);
+  border-radius:13px;
+  transition:background .25s,border-color .25s,transform .4s var(--spring),filter .2s;
+}
+
+.cart-item-clickable {cursor:pointer;-webkit-user-select:none;user-select:none}
+
+.cart-item-clickable:active {
+  transform:scale(.985);
+  filter:brightness(.92);
+  transition-duration:.08s;
+}
+
+.mini-visual {
+  width:65px;
+  height:72px;
+  flex-shrink:0;
+  background:var(--visual);
+  border-radius:8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--muted);
+  font-size:21px;
+  font-weight:900;
+}
+
+.list-info {flex:1;min-width:0}
+.list-info strong {font-size:11px;letter-spacing:.04em}
+.list-info small {display:block;margin-top:6px;color:var(--muted);font-size:11px;line-height:1.5}
+
+.list-button {
+  background:var(--panel);
+  border:1px solid var(--line);
+  color:var(--text);
+  border-radius:9px;
+  padding:12px 14px;
+  font-size:10px;
+  white-space:nowrap;
+}
+
+.remove-btn {
+  border:0;
+  background:none;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:9px;
+  padding:4px 0;
+}
+
+.quantity {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-top:10px;
+  font-size:12px;
+  font-variant-numeric:tabular-nums;
+}
+
+.quantity button {
+  width:34px;
+  height:34px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  color:var(--text);
+  border-radius:9px;
+}
+
+.cart-summary {
+  margin-top:20px;
+  padding:16px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--panel);
+}
+
+.cart-summary strong {font-size:13px}
+.cart-summary p {color:var(--muted);font-size:11px;line-height:1.6;margin:9px 0 0}
+
+.enter .product,.enter .list-item,.enter .cart-summary {
+  animation:rise .5s var(--ease) backwards;
+  animation-delay:calc(var(--i,0) * 55ms);
+}
+
+.profile-card {
+  border:1px solid var(--line);
+  background:var(--panel);
+  border-radius:14px;
+  padding:20px;
+  transition:background .3s;
+}
+
+.profile-logo {font-size:28px;font-weight:900;letter-spacing:.15em}
+.profile-text {font-size:13px;line-height:1.7;color:var(--muted)}
+.profile-divider {height:1px;background:var(--line);margin:20px 0}
+.profile-section-title {font-size:11px;letter-spacing:.15em;color:var(--muted);margin:0 0 12px}
+
+.theme-options {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:14px;
+}
+
+.theme-option {
+  padding:14px 10px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--bg);
+  color:var(--text);
+  font-size:12px;
+  font-weight:700;
+}
+
+.theme-option.selected {
+  border-color:var(--text);
+  box-shadow:inset 0 0 0 1px var(--text);
+}
+
+.theme-preview {
+  display:block;
+  width:100%;
+  height:28px;
+  border-radius:6px;
+  margin-bottom:9px;
+  border:1px solid var(--line);
+}
+
+.theme-preview.dark {background:#000}
+.theme-preview.light {background:#fff}
+
+.settings-panel {
+  display:none;
+  margin-top:15px;
+  padding:16px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--bg);
+}
+
+.settings-panel.open {display:block;animation:rise .3s var(--ease)}
+
+.settings-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+  font-size:12px;
+}
+
+.settings-row:last-child {border-bottom:0}
+.settings-row span {color:var(--muted)}
+.settings-button {margin-top:18px}
+
+.social-section {
+  padding:30px 0 20px;
+  border-top:1px solid var(--line);
+  margin-top:25px;
+}
+
+.social-title {font-size:11px;letter-spacing:.2em;color:var(--muted);margin-bottom:18px}
+.social-links {display:flex;gap:14px}
+
+.social-link {
+  width:54px;
+  height:54px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid var(--line);
+  border-radius:16px;
+  color:var(--text);
+  background:var(--panel);
+  text-decoration:none;
+  -webkit-touch-callout:none;
+  -webkit-user-select:none;
+  user-select:none;
+  transition:transform .4s var(--spring),filter .2s,border-color .2s;
+}
+
+.social-link:active {transform:scale(.88);filter:brightness(.85);transition-duration:.08s}
+.social-link svg {width:23px;height:23px;fill:currentColor}
+.social-link.disabled {opacity:.35;cursor:default;pointer-events:none}
+
+nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:20;
+  background:var(--nav-bg);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  padding:10px 3px calc(10px + var(--safe-bottom));
+  transition:background .3s,border-color .3s;
+}
+
+nav button {
+  position:relative;
+  background:none;
+  border:0;
+  color:var(--muted);
+  white-space:nowrap;
+  font-size:10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  padding:2px 0;
+}
+
+nav button::before {
+  content:"";
+  position:absolute;
+  top:-10px;
+  left:50%;
+  width:20px;
+  height:2px;
+  border-radius:2px;
+  background:var(--text);
+  transform:translateX(-50%) scaleX(0);
+  transition:transform .35s var(--ease);
+}
+
+nav button.active::before {transform:translateX(-50%) scaleX(1)}
+nav button:active {transform:scale(.9);filter:none;opacity:.7}
+
+nav button b {
+  font-size:19px;
+  font-weight:400;
+  transition:transform .35s var(--spring);
+}
+
+nav button.active {color:var(--text)}
+nav button.active b {transform:translateY(-1px) scale(1.1)}
+nav button b.bump {animation:bump .45s var(--ease)}
+
+nav button:focus-visible,
+.link-btn:focus-visible,
+.action-btn:focus-visible,
+.size-btn:focus-visible {
+  outline:2px solid var(--text);
+  outline-offset:3px;
+}
+
+#storeToast {
+  position:fixed;
+  left:20px;
+  right:20px;
+  bottom:calc(var(--nav-h) + var(--safe-bottom) + 22px);
+  z-index:100;
+  background:var(--button-bg);
+  color:var(--button-text);
+  padding:14px 18px;
+  border-radius:12px;
+  text-align:center;
+  font-size:12px;
+  font-weight:600;
+  box-shadow:0 8px 30px rgba(0,0,0,.2);
+  animation:toastIn .3s var(--spring);
+}
+
+#storeToast.out {animation:toastOut .22s ease forwards}
+
+@keyframes fadeIn {
+  from {opacity:0;transform:translateY(8px)}
+  to {opacity:1;transform:none}
+}
+
+@keyframes rise {
+  from {opacity:0;transform:translateY(14px)}
+  to {opacity:1;transform:none}
+}
+
+@keyframes toastIn {
+  from {opacity:0;transform:translateY(15px) scale(.97)}
+  to {opacity:1;transform:none}
+}
+
+@keyframes toastOut {
+  to {opacity:0;transform:translateY(10px)}
+}
+
+@keyframes pop {
+  0% {transform:scale(.6)}
+  60% {transform:scale(1.18)}
+  100% {transform:scale(1)}
+}
+
+@keyframes bump {
+  0% {scale:1}
+  40% {scale:1.4}
+  100% {scale:1}
+}
+
+@media(hover:hover) {
+  .product:hover {transform:translateY(-3px)}
+}
+
+@media(min-width:650px) {
+  main {max-width:760px;margin:0 auto}
+  .products {grid-template-columns:repeat(3,minmax(0,1fr))}
+  nav {left:50%;right:auto;width:min(100%,760px);transform:translateX(-50%)}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {animation:none!important;transition:none!important}
+}
 </style>
 </head>
+
 <body>
 <header>
   <div class="brand logo-box">
-    <img id="headerLogo" data-dark="kv.PNG" data-light="kv2.PNG" alt="KV" decoding="async" draggable="false" onerror="this.parentNode.classList.add('no-logo')">
+    <!-- src задан сразу, чтобы логотип появился при первой загрузке -->
+    <img id="headerLogo"
+         src="kv.PNG"
+         data-dark="kv.PNG"
+         data-light="kv2.PNG"
+         alt="KV"
+         decoding="async"
+         draggable="false"
+         onerror="this.parentNode.classList.add('no-logo')">
     <span class="logo-fallback">KAVON</span>
   </div>
   <div class="store">STORE</div>
@@ -238,10 +791,20 @@ nav button:focus-visible,.link-btn:focus-visible,.action-btn:focus-visible,.size
 <section id="home" class="page active">
   <div class="hero">
     <div class="hero-logo logo-box">
-      <img id="heroLogo" data-dark="kavon.PNG" data-light="kavon2.PNG" alt="KAVON" decoding="async" draggable="false" onerror="this.parentNode.classList.add('no-logo')">
+      <!-- src задан сразу, чтобы логотип появился при первой загрузке -->
+      <img id="heroLogo"
+           src="kavon.PNG"
+           data-dark="kavon.PNG"
+           data-light="kavon2.PNG"
+           alt="KAVON"
+           decoding="async"
+           draggable="false"
+           onerror="this.parentNode.classList.add('no-logo')">
       <span class="logo-fallback">KAVON</span>
     </div>
+
     <h1>NO LIMITS.<br>ONE STYLE.</h1>
+
     <div class="hero-meta">
       <span>UNISEX STREETWEAR</span>
       <span>FIRST DROP / 001</span>
@@ -317,41 +880,61 @@ nav button:focus-visible,.link-btn:focus-visible,.action-btn:focus-visible,.size
   <h2>ПРОФИЛЬ</h2>
   <div class="profile-card">
     <div class="profile-logo">KAVON</div>
+
     <p class="profile-text">
       INDEPENDENT STREETWEAR BRAND<br>
       UNISEX STREETWEAR<br><br>
       FIRST COLLECTION · SUMMER 2027<br><br>
       NO LIMITS. ONE STYLE.
     </p>
-    <p class="profile-text" id="telegramUser">Добро пожаловать в KAVON STORE.</p>
+
+    <p class="profile-text" id="telegramUser">
+      Добро пожаловать в KAVON STORE.
+    </p>
 
     <div class="profile-divider"></div>
-    <button class="secondary-btn settings-button" onclick="toggleSettings()">⚙ НАСТРОЙКИ</button>
+
+    <button class="secondary-btn settings-button" onclick="toggleSettings()">
+      ⚙ НАСТРОЙКИ
+    </button>
 
     <div class="settings-panel" id="settingsPanel">
       <div class="profile-section-title">НАСТРОЙКИ</div>
+
       <div class="settings-row">
         <strong>Текущая тема</strong>
         <span id="currentThemeLabel">Чёрная</span>
       </div>
-      <div class="profile-section-title" style="margin-top:18px">ОФОРМЛЕНИЕ ПРИЛОЖЕНИЯ</div>
+
+      <div class="profile-section-title" style="margin-top:18px">
+        ОФОРМЛЕНИЕ ПРИЛОЖЕНИЯ
+      </div>
+
       <div class="theme-options">
         <button class="theme-option" id="darkThemeBtn" onclick="setTheme('dark')">
           <span class="theme-preview dark"></span>
           ЧЁРНАЯ ТЕМА
         </button>
+
         <button class="theme-option" id="lightThemeBtn" onclick="setTheme('light')">
           <span class="theme-preview light"></span>
           БЕЛАЯ ТЕМА
         </button>
       </div>
+
       <div class="settings-row" style="margin-top:12px">
-        <strong>Версия приложения</strong><span>1.1</span>
+        <strong>Версия приложения</strong>
+        <span>1.1</span>
       </div>
+
       <div class="settings-row">
-        <strong>Статус магазина</strong><span>Скоро запуск</span>
+        <strong>Статус магазина</strong>
+        <span>Скоро запуск</span>
       </div>
-      <button class="link-btn" style="margin-top:14px" onclick="setTheme('dark')">СБРОСИТЬ ОФОРМЛЕНИЕ</button>
+
+      <button class="link-btn" style="margin-top:14px" onclick="setTheme('dark')">
+        СБРОСИТЬ ОФОРМЛЕНИЕ
+      </button>
     </div>
   </div>
 </section>
@@ -363,282 +946,390 @@ nav button:focus-visible,.link-btn:focus-visible,.action-btn:focus-visible,.size
 </main>
 
 <nav>
-  <button class="active" aria-current="page" data-page="home" onclick="showPage('home',this)"><b>⌂</b>Главная</button>
-  <button data-page="catalog" onclick="showPage('catalog',this)"><b>▦</b>Каталог</button>
-  <button data-page="favorites" onclick="showPage('favorites',this)"><b>♡</b>Избранное</button>
-  <button data-page="cart" onclick="showPage('cart',this)"><b>♧</b>Корзина</button>
-  <button data-page="profile" onclick="showPage('profile',this)"><b>♙</b>Профиль</button>
+  <button class="active" aria-current="page" data-page="home" onclick="showPage('home',this)">
+    <b>⌂</b>Главная
+  </button>
+  <button data-page="catalog" onclick="showPage('catalog',this)">
+    <b>▦</b>Каталог
+  </button>
+  <button data-page="favorites" onclick="showPage('favorites',this)">
+    <b>♡</b>Избранное
+  </button>
+  <button data-page="cart" onclick="showPage('cart',this)">
+    <b>♧</b>Корзина
+  </button>
+  <button data-page="profile" onclick="showPage('profile',this)">
+    <b>♙</b>Профиль
+  </button>
 </nav>
 
 <script>
-const tg=window.Telegram?.WebApp||null;
+const tg = window.Telegram?.WebApp || null;
 
-if(tg){
-  try{tg.ready();}catch(e){}
-  try{tg.expand();}catch(e){}
-  try{tg.disableVerticalSwipes();}catch(e){}
-  try{tg.BackButton.onClick(backFromDetail);}catch(e){}
+if (tg) {
+  try {tg.ready()} catch(e) {}
+  try {tg.expand()} catch(e) {}
+  try {tg.disableVerticalSwipes()} catch(e) {}
+  try {tg.BackButton.onClick(backFromDetail)} catch(e) {}
 }
 
 document.addEventListener("touchstart",function(){},{passive:true});
 
-const MAX_QTY=9;
+const MAX_QTY = 9;
 
-const products=[
-{id:"tee",name:"OVERSIZED T-SHIRT",mark:"K",price:"2 490–2 990 ₽",description:"Свободная футболка в минималистичном streetwear-стиле. Базовая модель первой коллекции KAVON с акцентом на комфорт и универсальность.",sizes:["XS","S","M","L","XL"],colors:"Чёрный, светло-серый",material:"Хлопок (планируемый состав)",fit:"Oversized",category:"Футболка"},
-{id:"hoodie",name:"BLACK HOODIE",mark:"KV",price:"4 990–5 990 ₽",description:"Чёрная кофта свободного кроя. Минималистичный дизайн, универсальный силуэт и возможность сочетать с остальными предметами коллекции.",sizes:["XS","S","M","L","XL"],colors:"Чёрный",material:"Хлопок с добавлением полиэстера (планируемый состав)",fit:"Oversized",category:"Худи / кофта"},
-{id:"shorts",name:"BAGGY SHORTS",mark:"01",price:"2 990–3 490 ₽",description:"Широкие удлинённые шорты baggy в графитовом цвете. Свободный силуэт для повседневных образов.",sizes:["XS","S","M","L","XL"],colors:"Графитовый",material:"Хлопковый трикотаж (планируемый состав)",fit:"Baggy",category:"Шорты"},
-{id:"socks",name:"SOCKS",mark:"K.",price:"590–790 ₽",description:"Минималистичные носки для повседневного использования. Базовый аксессуар первой коллекции KAVON.",sizes:["35–38","39–42","43–46"],colors:"Белый, чёрный",material:"Хлопок с эластаном (планируемый состав)",fit:"Универсальная посадка",category:"Носки"},
-{id:"bag",name:"CROSSBODY BAG",mark:"K",price:"1 990–2 490 ₽",description:"Компактная сумка через плечо. Практичный аксессуар в минималистичном стиле KAVON.",sizes:["ONE SIZE"],colors:"Чёрный, серый",material:"Синтетическая ткань (планируемый материал)",fit:"Регулируемый ремень",category:"Сумка"}
+const products = [
+  {
+    id:"tee",
+    name:"OVERSIZED T-SHIRT",
+    mark:"K",
+    price:"2 490–2 990 ₽",
+    description:"Свободная футболка в минималистичном streetwear-стиле. Базовая модель первой коллекции KAVON с акцентом на комфорт и универсальность.",
+    sizes:["XS","S","M","L","XL"],
+    colors:"Чёрный, светло-серый",
+    material:"Хлопок (планируемый состав)",
+    fit:"Oversized",
+    category:"Футболка"
+  },
+  {
+    id:"hoodie",
+    name:"BLACK HOODIE",
+    mark:"KV",
+    price:"4 990–5 990 ₽",
+    description:"Чёрная кофта свободного кроя. Минималистичный дизайн, универсальный силуэт и возможность сочетать с остальными предметами коллекции.",
+    sizes:["XS","S","M","L","XL"],
+    colors:"Чёрный",
+    material:"Хлопок с добавлением полиэстера (планируемый состав)",
+    fit:"Oversized",
+    category:"Худи / кофта"
+  },
+  {
+    id:"shorts",
+    name:"BAGGY SHORTS",
+    mark:"01",
+    price:"2 990–3 490 ₽",
+    description:"Широкие удлинённые шорты baggy в графитовом цвете. Свободный силуэт для повседневных образов.",
+    sizes:["XS","S","M","L","XL"],
+    colors:"Графитовый",
+    material:"Хлопковый трикотаж (планируемый состав)",
+    fit:"Baggy",
+    category:"Шорты"
+  },
+  {
+    id:"socks",
+    name:"SOCKS",
+    mark:"K.",
+    price:"590–790 ₽",
+    description:"Минималистичные носки для повседневного использования. Базовый аксессуар первой коллекции KAVON.",
+    sizes:["35–38","39–42","43–46"],
+    colors:"Белый, чёрный",
+    material:"Хлопок с эластаном (планируемый состав)",
+    fit:"Универсальная посадка",
+    category:"Носки"
+  },
+  {
+    id:"bag",
+    name:"CROSSBODY BAG",
+    mark:"K",
+    price:"1 990–2 490 ₽",
+    description:"Компактная сумка через плечо. Практичный аксессуар в минималистичном стиле KAVON.",
+    sizes:["ONE SIZE"],
+    colors:"Чёрный, серый",
+    material:"Синтетическая ткань (планируемый материал)",
+    fit:"Регулируемый ремень",
+    category:"Сумка"
+  }
 ];
 
-function loadData(key,fallback){
-  try{
-    const value=localStorage.getItem(key);
-    const data=value?JSON.parse(value):fallback;
-    return Array.isArray(data)?data:fallback;
-  }catch(e){return fallback;}
+function loadData(key,fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    const data = value ? JSON.parse(value) : fallback;
+    return Array.isArray(data) ? data : fallback;
+  } catch(e) {
+    return fallback;
+  }
 }
 
-let favorites=loadData("kavon_favorites",[]);
-let cart=loadData("kavon_cart",[]);
-let currentProduct=null;
-let selectedSize=null;
-let currentPage="home";
-let previousPage="catalog";
-let savedScroll=0;
-let popKey=null;
+let favorites = loadData("kavon_favorites",[]);
+let cart = loadData("kavon_cart",[]);
+let currentProduct = null;
+let selectedSize = null;
+let currentPage = "home";
+let previousPage = "catalog";
+let savedScroll = 0;
+let popKey = null;
 
-function haptic(){
-  try{tg?.HapticFeedback?.selectionChanged();}catch(e){}
+function haptic() {
+  try {tg?.HapticFeedback?.selectionChanged()} catch(e) {}
 }
 
-function hapticSuccess(){
-  try{tg?.HapticFeedback?.notificationOccurred("success");}catch(e){}
+function hapticSuccess() {
+  try {tg?.HapticFeedback?.notificationOccurred("success")} catch(e) {}
 }
 
-function getProduct(id){
-  return products.find(p=>p.id===id);
+function getProduct(id) {
+  return products.find(p => p.id === id);
 }
 
-/* Переключение темы и плавная смена логотипов */
-function setTheme(theme,silent){
-  if(theme!=="dark"&&theme!=="light")return;
+/* Переключение темы и логотипов */
+function setTheme(theme,silent) {
+  if (theme !== "dark" && theme !== "light") return;
 
-  document.documentElement.dataset.theme=theme;
+  document.documentElement.dataset.theme = theme;
 
-  try{
+  try {
     localStorage.setItem("kavon_theme",theme);
-  }catch(e){}
+  } catch(e) {}
 
-  ["headerLogo","heroLogo"].forEach(id=>{
-    const img=document.getElementById(id);
-    if(!img)return;
+  ["headerLogo","heroLogo"].forEach(id => {
+    const img = document.getElementById(id);
+    if (!img) return;
 
-    const next=img.dataset[theme];
+    const next = img.dataset[theme];
 
-    if(img.getAttribute("src")===next){
-      img.style.opacity="1";
+    if (img.getAttribute("src") === next) {
+      img.style.opacity = "1";
       return;
     }
 
-    img.style.opacity="0";
+    img.style.opacity = "0";
 
-    const showLogo=()=>{
-      requestAnimationFrame(()=>{
-        img.style.opacity="1";
+    const showLogo = () => {
+      requestAnimationFrame(() => {
+        img.style.opacity = "1";
       });
     };
 
-    img.onload=showLogo;
-    img.onerror=()=>{
+    img.onload = showLogo;
+    img.onerror = () => {
       img.parentNode.classList.add("no-logo");
-      img.style.opacity="1";
+      img.style.opacity = "1";
     };
 
     img.parentNode.classList.remove("no-logo");
-    img.src=next;
+    img.src = next;
 
-    if(img.complete&&img.naturalWidth>0)showLogo();
+    if (img.complete && img.naturalWidth > 0) showLogo();
   });
 
-  document.getElementById("darkThemeBtn").classList.toggle("selected",theme==="dark");
-  document.getElementById("lightThemeBtn").classList.toggle("selected",theme==="light");
+  document.getElementById("darkThemeBtn").classList.toggle("selected",theme === "dark");
+  document.getElementById("lightThemeBtn").classList.toggle("selected",theme === "light");
 
-  document.getElementById("currentThemeLabel").textContent=
-    theme==="dark"?"Чёрная":"Белая";
+  document.getElementById("currentThemeLabel").textContent =
+    theme === "dark" ? "Чёрная" : "Белая";
 
-  const color=theme==="dark"?"#000000":"#ffffff";
+  const color = theme === "dark" ? "#000000" : "#ffffff";
 
-  try{tg?.setHeaderColor(color);}catch(e){}
-  try{tg?.setBackgroundColor(color);}catch(e){}
-  try{tg?.setBottomBarColor(color);}catch(e){}
+  try {tg?.setHeaderColor(color)} catch(e) {}
+  try {tg?.setBackgroundColor(color)} catch(e) {}
+  try {tg?.setBottomBarColor(color)} catch(e) {}
 
-  const meta=document.querySelector('meta[name="theme-color"]');
-  if(meta)meta.content=color;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = color;
 
-  if(!silent)haptic();
+  if (!silent) haptic();
 }
 
-function loadTheme(){
-  let theme="dark";
-  try{
-    const saved=localStorage.getItem("kavon_theme");
-    if(saved==="light"||saved==="dark")theme=saved;
-  }catch(e){}
+function loadTheme() {
+  let theme = "dark";
+
+  try {
+    const saved = localStorage.getItem("kavon_theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch(e) {}
+
   setTheme(theme,true);
 }
 
-function toggleSettings(){
+function toggleSettings() {
   document.getElementById("settingsPanel").classList.toggle("open");
   haptic();
 }
 
-function showPage(id,button){
-  const page=document.getElementById(id);
-  if(!page)return;
+function showPage(id,button) {
+  const page = document.getElementById(id);
+  if (!page) return;
 
-  currentPage=id;
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active","enter"));
+  currentPage = id;
+
+  document.querySelectorAll(".page").forEach(p => {
+    p.classList.remove("active","enter");
+  });
+
   page.classList.add("active","enter");
-  setTimeout(()=>page.classList.remove("enter"),900);
+  setTimeout(() => page.classList.remove("enter"),900);
 
-  document.querySelectorAll("nav button").forEach(b=>{
+  document.querySelectorAll("nav button").forEach(b => {
     b.classList.remove("active");
     b.removeAttribute("aria-current");
   });
 
-  const tab=id==="detail"?previousPage:id;
-  const navButton=(id==="detail"?null:button)||document.querySelector('nav button[data-page="'+tab+'"]');
+  const tab = id === "detail" ? previousPage : id;
+  const navButton = (id === "detail" ? null : button) ||
+    document.querySelector('nav button[data-page="' + tab + '"]');
 
-  if(navButton){
+  if (navButton) {
     navButton.classList.add("active");
     navButton.setAttribute("aria-current","page");
   }
 
-  try{
-    if(id==="detail")tg.BackButton.show();
+  try {
+    if (id === "detail") tg.BackButton.show();
     else tg.BackButton.hide();
-  }catch(e){}
+  } catch(e) {}
 
-  if(id==="favorites")renderFavorites();
-  if(id==="cart")renderCart();
+  if (id === "favorites") renderFavorites();
+  if (id === "cart") renderCart();
 
   window.scrollTo(0,0);
   haptic();
 }
 
-function backFromDetail(){
-  if(currentPage!=="detail")return;
+function backFromDetail() {
+  if (currentPage !== "detail") return;
   showPage(previousPage);
-  requestAnimationFrame(()=>window.scrollTo(0,savedScroll));
+  requestAnimationFrame(() => window.scrollTo(0,savedScroll));
 }
 
-function renderProducts(){
-  const grid=document.getElementById("productGrid");
+function renderProducts() {
+  const grid = document.getElementById("productGrid");
 
-  grid.innerHTML=products.map((p,i)=>{
-    const fav=favorites.includes(p.id);
+  grid.innerHTML = products.map((p,i) => {
+    const fav = favorites.includes(p.id);
+
     return `
-    <article class="product" style="--i:${i}">
-      <button class="heart ${fav?"active":""} ${popKey==="fav:"+p.id?"pop":""}"
-        aria-label="${fav?"Убрать из избранного":"Добавить в избранное"}"
-        aria-pressed="${fav}"
-        onclick="toggleFavorite('${p.id}',event)">${fav?"♥":"♡"}</button>
-      <button class="product-open" onclick="openProduct('${p.id}','catalog')">
-        <div class="product-visual"><div class="visual-mark">${p.mark}</div></div>
-        <div class="product-info">
-          <strong class="product-name">${p.name}</strong>
-          <span class="product-price">${p.price}</span>
-          <span class="product-status">SUMMER 2027</span>
-        </div>
-      </button>
-    </article>`;
+      <article class="product" style="--i:${i}">
+        <button class="heart ${fav ? "active" : ""} ${popKey === "fav:"+p.id ? "pop" : ""}"
+          aria-label="${fav ? "Убрать из избранного" : "Добавить в избранное"}"
+          aria-pressed="${fav}"
+          onclick="toggleFavorite('${p.id}',event)">${fav ? "♥" : "♡"}</button>
+
+        <button class="product-open" onclick="openProduct('${p.id}','catalog')">
+          <div class="product-visual">
+            <div class="visual-mark">${p.mark}</div>
+          </div>
+          <div class="product-info">
+            <strong class="product-name">${p.name}</strong>
+            <span class="product-price">${p.price}</span>
+            <span class="product-status">SUMMER 2027</span>
+          </div>
+        </button>
+      </article>
+    `;
   }).join("");
 }
 
-function toggleFavorite(id,event){
-  if(event)event.stopPropagation();
+function toggleFavorite(id,event) {
+  if (event) event.stopPropagation();
 
-  if(favorites.includes(id)){
-    favorites=favorites.filter(x=>x!==id);
-    popKey=null;
-  }else{
+  if (favorites.includes(id)) {
+    favorites = favorites.filter(x => x !== id);
+    popKey = null;
+  } else {
     favorites.push(id);
-    popKey="fav:"+id;
+    popKey = "fav:" + id;
   }
 
   saveData();
   renderProducts();
-  if(currentPage==="favorites")renderFavorites();
-  if(currentPage==="detail")renderDetail();
-  popKey=null;
+
+  if (currentPage === "favorites") renderFavorites();
+  if (currentPage === "detail") renderDetail();
+
+  popKey = null;
   haptic();
 }
 
-function renderFavorites(){
-  const container=document.getElementById("favoriteList");
-  const items=products.filter(p=>favorites.includes(p.id));
+function renderFavorites() {
+  const container = document.getElementById("favoriteList");
+  const items = products.filter(p => favorites.includes(p.id));
 
-  if(!items.length){
-    container.innerHTML='<p class="empty">Здесь пока нет избранных товаров. Добавь понравившиеся модели из каталога.</p>';
+  if (!items.length) {
+    container.innerHTML =
+      '<p class="empty">Здесь пока нет избранных товаров. Добавь понравившиеся модели из каталога.</p>';
     return;
   }
 
-  container.innerHTML='<div class="favorite-list">'+items.map((p,i)=>`
-    <div class="list-item" style="--i:${i}">
-      <div class="mini-visual">${p.mark}</div>
-      <div class="list-info">
-        <strong>${p.name}</strong>
-        <small>${p.price}</small>
-        <button class="remove-btn" onclick="toggleFavorite('${p.id}',event)">Убрать из избранного</button>
+  container.innerHTML = '<div class="favorite-list">' +
+    items.map((p,i) => `
+      <div class="list-item" style="--i:${i}">
+        <div class="mini-visual">${p.mark}</div>
+        <div class="list-info">
+          <strong>${p.name}</strong>
+          <small>${p.price}</small>
+          <button class="remove-btn" onclick="toggleFavorite('${p.id}',event)">
+            Убрать из избранного
+          </button>
+        </div>
+        <button class="list-button" onclick="openProduct('${p.id}','favorites')">
+          Открыть
+        </button>
       </div>
-      <button class="list-button" onclick="openProduct('${p.id}','favorites')">Открыть</button>
-    </div>
-  `).join("")+'</div>';
+    `).join("") + '</div>';
 }
 
-function openProduct(id,source){
-  currentProduct=getProduct(id);
-  if(!currentProduct)return;
+function openProduct(id,source) {
+  currentProduct = getProduct(id);
+  if (!currentProduct) return;
 
-  if(currentPage!=="detail")savedScroll=window.scrollY;
-  previousPage=source||"catalog";
-  selectedSize=currentProduct.sizes.length===1?currentProduct.sizes[0]:null;
+  if (currentPage !== "detail") savedScroll = window.scrollY;
+
+  previousPage = source || "catalog";
+  selectedSize = currentProduct.sizes.length === 1
+    ? currentProduct.sizes[0]
+    : null;
 
   renderDetail();
   showPage("detail");
 }
 
-function renderDetail(){
-  const p=currentProduct;
-  if(!p)return;
+function renderDetail() {
+  const p = currentProduct;
+  if (!p) return;
 
-  const y=window.scrollY;
+  const y = window.scrollY;
 
-  document.getElementById("detailContent").innerHTML=`
-    <div class="detail-visual"><div class="visual-mark">${p.mark}</div></div>
+  document.getElementById("detailContent").innerHTML = `
+    <div class="detail-visual">
+      <div class="visual-mark">${p.mark}</div>
+    </div>
+
     <h1 class="detail-title">${p.name}</h1>
+
     <p class="detail-price">
       ${p.price}
       <span class="estimate">ПРЕДВАРИТЕЛЬНАЯ ЦЕНА</span>
     </p>
+
     <p class="detail-description">${p.description}</p>
+
     <span class="detail-label">ХАРАКТЕРИСТИКИ</span>
+
     <div class="specs">
       <div class="spec-row"><span>Категория</span><span>${p.category}</span></div>
       <div class="spec-row"><span>Цвета</span><span>${p.colors}</span></div>
       <div class="spec-row"><span>Материал</span><span>${p.material}</span></div>
       <div class="spec-row"><span>Посадка</span><span>${p.fit}</span></div>
     </div>
+
     <span class="detail-label">ВЫБЕРИ РАЗМЕР</span>
+
     <div class="sizes">
-      ${p.sizes.map(size=>`<button class="size-btn ${selectedSize===size?"selected":""} ${popKey==="size:"+size?"pop":""}" onclick="selectSize('${size}')">${size}</button>`).join("")}
+      ${p.sizes.map(size => `
+        <button class="size-btn ${selectedSize === size ? "selected" : ""} ${popKey === "size:"+size ? "pop" : ""}"
+          onclick="selectSize('${size}')">${size}</button>
+      `).join("")}
     </div>
+
     <div class="detail-actions">
-      <button class="action-btn" onclick="addToCart('${p.id}')">ДОБАВИТЬ В КОРЗИНУ</button>
-      <button class="secondary-btn" onclick="toggleFavorite('${p.id}')">${favorites.includes(p.id)?"♥ В ИЗБРАННОМ":"♡ В ИЗБРАННОЕ"}</button>
+      <button class="action-btn" onclick="addToCart('${p.id}')">
+        ДОБАВИТЬ В КОРЗИНУ
+      </button>
+      <button class="secondary-btn" onclick="toggleFavorite('${p.id}')">
+        ${favorites.includes(p.id) ? "♥ В ИЗБРАННОМ" : "♡ В ИЗБРАННОЕ"}
+      </button>
     </div>
+
     <div class="notice">
       Корзина сохраняет выбранные модели и размеры.
       Оформление заказов и оплата пока недоступны.
@@ -649,46 +1340,51 @@ function renderDetail(){
   window.scrollTo(0,y);
 }
 
-function selectSize(size){
-  selectedSize=size;
-  popKey="size:"+size;
+function selectSize(size) {
+  selectedSize = size;
+  popKey = "size:" + size;
   renderDetail();
-  popKey=null;
+  popKey = null;
   haptic();
 }
 
-function addToCart(id){
-  const p=getProduct(id);
-  if(!p)return;
+function addToCart(id) {
+  const p = getProduct(id);
+  if (!p) return;
 
-  if(!selectedSize){
+  if (!selectedSize) {
     showMessage("Сначала выбери размер.");
     return;
   }
 
-  const existing=cart.find(item=>item.id===id&&item.size===selectedSize);
+  const existing = cart.find(item =>
+    item.id === id && item.size === selectedSize
+  );
 
-  if(existing){
-    existing.quantity=Math.min(MAX_QTY,existing.quantity+1);
-  }else{
+  if (existing) {
+    existing.quantity = Math.min(MAX_QTY,existing.quantity + 1);
+  } else {
     cart.push({id:id,size:selectedSize,quantity:1});
   }
 
   saveData();
   showMessage("Товар добавлен в корзину.");
 
-  const btn=document.querySelector("#detailContent .action-btn");
-  if(btn){
-    btn.textContent="✓ ДОБАВЛЕНО";
+  const btn = document.querySelector("#detailContent .action-btn");
+
+  if (btn) {
+    btn.textContent = "✓ ДОБАВЛЕНО";
     btn.classList.add("done");
-    setTimeout(()=>{
-      btn.textContent="ДОБАВИТЬ В КОРЗИНУ";
+
+    setTimeout(() => {
+      btn.textContent = "ДОБАВИТЬ В КОРЗИНУ";
       btn.classList.remove("done");
     },1300);
   }
 
-  const icon=document.querySelector('nav button[data-page="cart"] b');
-  if(icon){
+  const icon = document.querySelector('nav button[data-page="cart"] b');
+
+  if (icon) {
     icon.classList.remove("bump");
     void icon.offsetWidth;
     icon.classList.add("bump");
@@ -697,55 +1393,80 @@ function addToCart(id){
   hapticSuccess();
 }
 
-function showMessage(message){
-  const old=document.getElementById("storeToast");
-  if(old)old.remove();
+function showMessage(message) {
+  const old = document.getElementById("storeToast");
+  if (old) old.remove();
 
-  const toast=document.createElement("div");
-  toast.id="storeToast";
+  const toast = document.createElement("div");
+  toast.id = "storeToast";
   toast.setAttribute("role","status");
-  toast.textContent=message;
+  toast.textContent = message;
   document.body.appendChild(toast);
 
-  setTimeout(()=>toast.classList.add("out"),2000);
-  setTimeout(()=>toast.remove(),2250);
+  setTimeout(() => toast.classList.add("out"),2000);
+  setTimeout(() => toast.remove(),2250);
 }
 
-function renderCart(){
-  const container=document.getElementById("cartList");
-  cart=cart.filter(item=>item&&getProduct(item.id)&&item.quantity>0);
+function renderCart() {
+  const container = document.getElementById("cartList");
 
-  if(!cart.length){
-    container.innerHTML='<p class="empty">Корзина пока пуста. Открой каталог и добавь понравившиеся модели.</p><div class="notice">Корзина пока работает как список выбранных товаров. Заказать или оплатить товары сейчас нельзя.</div>';
+  cart = cart.filter(item =>
+    item && getProduct(item.id) && item.quantity > 0
+  );
+
+  if (!cart.length) {
+    container.innerHTML = `
+      <p class="empty">
+        Корзина пока пуста. Открой каталог и добавь понравившиеся модели.
+      </p>
+      <div class="notice">
+        Корзина пока работает как список выбранных товаров.
+        Заказать или оплатить товары сейчас нельзя.
+      </div>
+    `;
     return;
   }
 
-  container.innerHTML=`
+  container.innerHTML = `
     <div class="cart-list">
-      ${cart.map((item,index)=>{
-        const p=getProduct(item.id);
+      ${cart.map((item,index) => {
+        const p = getProduct(item.id);
+
         return `
-          <div class="list-item cart-item-clickable" style="--i:${index}"
-            role="button" tabindex="0"
+          <div class="list-item cart-item-clickable"
+            style="--i:${index}"
+            role="button"
+            tabindex="0"
             aria-label="Открыть ${p.name}"
             onclick="openProduct('${p.id}','cart')"
             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProduct('${p.id}','cart')}">
+
             <div class="mini-visual">${p.mark}</div>
+
             <div class="list-info">
               <strong>${p.name}</strong>
               <small>${p.price}<br>Размер: ${item.size}</small>
+
               <div class="quantity">
-                <button aria-label="Уменьшить количество" onclick="event.stopPropagation();changeQuantity(${index},-1)">−</button>
+                <button aria-label="Уменьшить количество"
+                  onclick="event.stopPropagation();changeQuantity(${index},-1)">−</button>
                 <span>${item.quantity}</span>
-                <button aria-label="Увеличить количество" onclick="event.stopPropagation();changeQuantity(${index},1)">+</button>
+                <button aria-label="Увеличить количество"
+                  onclick="event.stopPropagation();changeQuantity(${index},1)">+</button>
               </div>
-              <button class="remove-btn" onclick="event.stopPropagation();removeCartItem(${index})">Удалить</button>
+
+              <button class="remove-btn"
+                onclick="event.stopPropagation();removeCartItem(${index})">
+                Удалить
+              </button>
+
               <div class="remove-btn">Нажми, чтобы открыть товар →</div>
             </div>
           </div>
         `;
       }).join("")}
     </div>
+
     <div class="cart-summary" style="--i:${cart.length}">
       <strong>ПРЕДВАРИТЕЛЬНЫЙ СПИСОК</strong>
       <p>
@@ -757,68 +1478,85 @@ function renderCart(){
   `;
 }
 
-function changeQuantity(index,delta){
-  if(!cart[index])return;
-  cart[index].quantity=Math.min(MAX_QTY,cart[index].quantity+delta);
-  if(cart[index].quantity<=0)cart.splice(index,1);
+function changeQuantity(index,delta) {
+  if (!cart[index]) return;
+
+  cart[index].quantity = Math.min(
+    MAX_QTY,
+    cart[index].quantity + delta
+  );
+
+  if (cart[index].quantity <= 0) cart.splice(index,1);
+
   saveData();
   renderCart();
   haptic();
 }
 
-function removeCartItem(index){
+function removeCartItem(index) {
   cart.splice(index,1);
   saveData();
   renderCart();
   haptic();
 }
 
-function saveData(){
-  try{
+function saveData() {
+  try {
     localStorage.setItem("kavon_favorites",JSON.stringify(favorites));
     localStorage.setItem("kavon_cart",JSON.stringify(cart));
-  }catch(e){}
+  } catch(e) {}
 }
 
-function updateProfile(){
-  const target=document.getElementById("telegramUser");
-  const user=tg?.initDataUnsafe?.user;
+function updateProfile() {
+  const target = document.getElementById("telegramUser");
+  const user = tg?.initDataUnsafe?.user;
 
-  if(user){
-    const name=[user.first_name,user.last_name].filter(Boolean).join(" ");
-    target.textContent=name?"Пользователь: "+name:"Добро пожаловать в KAVON STORE.";
+  if (user) {
+    const name = [user.first_name,user.last_name]
+      .filter(Boolean)
+      .join(" ");
+
+    target.textContent = name
+      ? "Пользователь: " + name
+      : "Добро пожаловать в KAVON STORE.";
   }
 }
 
 /* Внешние ссылки */
-document.querySelectorAll(".social-link[href]").forEach(a=>{
-  a.addEventListener("click",e=>{
+document.querySelectorAll(".social-link[href]").forEach(a => {
+  a.addEventListener("click",e => {
     haptic();
-    if(tg&&tg.openLink){
+
+    if (tg && tg.openLink) {
       e.preventDefault();
-      try{tg.openLink(a.href);}catch(err){window.open(a.href,"_blank","noopener");}
+
+      try {
+        tg.openLink(a.href);
+      } catch(err) {
+        window.open(a.href,"_blank","noopener");
+      }
     }
   });
 });
 
-/* Загружаем тему при запуске */
+/* Загружаем тему */
 loadTheme();
 
 /* Плавное появление главного экрана */
-(function(){
-  const hero=document.querySelector(".hero");
-  const img=document.querySelector(".hero-logo img");
-  let shown=false;
+(function() {
+  const hero = document.querySelector(".hero");
+  const img = document.querySelector(".hero-logo img");
+  let shown = false;
 
-  function reveal(){
-    if(shown)return;
-    shown=true;
-    if(hero)hero.classList.add("ready");
+  function reveal() {
+    if (shown) return;
+    shown = true;
+    if (hero) hero.classList.add("ready");
   }
 
-  if(!img||img.complete){
+  if (!img || img.complete) {
     reveal();
-  }else{
+  } else {
     img.addEventListener("load",reveal);
     img.addEventListener("error",reveal);
     setTimeout(reveal,1500);
@@ -826,23 +1564,24 @@ loadTheme();
 })();
 
 /* Появление блоков при прокрутке */
-(function(){
-  const items=document.querySelectorAll(".reveal");
-  if(!("IntersectionObserver" in window)){
-    items.forEach(el=>el.classList.add("in"));
+(function() {
+  const items = document.querySelectorAll(".reveal");
+
+  if (!("IntersectionObserver" in window)) {
+    items.forEach(el => el.classList.add("in"));
     return;
   }
 
-  const io=new IntersectionObserver(entries=>{
-    entries.forEach(en=>{
-      if(en.isIntersecting){
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
         en.target.classList.add("in");
         io.unobserve(en.target);
       }
     });
   },{threshold:.15});
 
-  items.forEach(el=>io.observe(el));
+  items.forEach(el => io.observe(el));
 })();
 
 renderProducts();
