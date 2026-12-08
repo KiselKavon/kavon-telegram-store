@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -752,6 +751,80 @@ nav button:focus-visible,
   100% {scale:1}
 }
 
+/* ===== Дополнительные анимации ===== */
+@keyframes float {50% {translate:0 -6px}}
+@keyframes shine {to {background-position:-200% 0}}
+@keyframes marquee {to {transform:translateX(-50%)}}
+@keyframes ring {
+  from {transform:scale(1);opacity:.8}
+  to {transform:scale(1.6);opacity:0}
+}
+@keyframes slideR {
+  from {opacity:0;transform:translateX(28px)}
+  to {opacity:1;transform:none}
+}
+@keyframes slideL {
+  from {opacity:0;transform:translateX(-28px)}
+  to {opacity:1;transform:none}
+}
+
+.hero-logo img {animation:float 7s ease-in-out infinite}
+.product .visual-mark {
+  animation:float 5s ease-in-out infinite;
+  animation-delay:calc(var(--i,0) * -.8s);
+}
+.detail-visual .visual-mark {animation:float 5s ease-in-out infinite}
+
+.shine {
+  background:linear-gradient(100deg,var(--text) 40%,var(--muted) 50%,var(--text) 60%);
+  background-size:250% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  color:transparent;
+  animation:shine 6s linear infinite;
+}
+
+.hero.ready .hero-meta span {animation:rise .7s var(--ease) backwards}
+.hero.ready .hero-meta span:nth-child(1) {animation-delay:.5s}
+.hero.ready .hero-meta span:nth-child(2) {animation-delay:.62s}
+.hero.ready .hero-meta span:nth-child(3) {animation-delay:.74s}
+
+.ticker {
+  overflow:hidden;
+  white-space:nowrap;
+  padding:14px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.ticker-track {
+  display:inline-flex;
+  width:max-content;
+  animation:marquee 18s linear infinite;
+}
+
+.tk {
+  display:flex;
+  gap:32px;
+  padding-right:32px;
+  flex-shrink:0;
+  font-size:11px;
+  letter-spacing:.25em;
+  color:var(--muted);
+}
+
+.page.active.from-right {animation:slideR .4s var(--ease)}
+.page.active.from-left {animation:slideL .4s var(--ease)}
+
+.heart.pop::after {
+  content:"";
+  position:absolute;
+  inset:-1px;
+  border-radius:50%;
+  border:2px solid #e44;
+  animation:ring .5s ease-out forwards;
+}
+
 @media(hover:hover) {
   .product:hover {transform:translateY(-3px)}
 }
@@ -799,12 +872,19 @@ nav button:focus-visible,
       <span class="logo-fallback">KAVON</span>
     </div>
 
-    <h1>NO LIMITS.<br>ONE STYLE.</h1>
+    <h1><span class="shine">NO LIMITS.<br>ONE STYLE.</span></h1>
 
     <div class="hero-meta">
       <span>UNISEX STREETWEAR</span>
       <span>FIRST DROP / 001</span>
       <span>FIRST COLLECTION · SUMMER 2027</span>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <div class="tk"><span>NO LIMITS</span><span>·</span><span>ONE STYLE</span><span>·</span><span>KAVON</span><span>·</span><span>SUMMER 2027</span><span>·</span></div>
+      <div class="tk"><span>NO LIMITS</span><span>·</span><span>ONE STYLE</span><span>·</span><span>KAVON</span><span>·</span><span>SUMMER 2027</span><span>·</span></div>
     </div>
   </div>
 
@@ -973,6 +1053,7 @@ nav button:focus-visible,
 
 <script>
 const tg = window.Telegram?.WebApp || null;
+const REDUCED = matchMedia("(prefers-reduced-motion:reduce)").matches;
 
 if (tg) {
   try {tg.ready()} catch(e) {}
@@ -1138,6 +1219,16 @@ function setTheme(theme,silent) {
   if (!silent) haptic();
 }
 
+/* Плавный переход при смене темы (где поддерживается) */
+const _setTheme = setTheme;
+setTheme = function(theme,silent) {
+  if (silent || REDUCED || !document.startViewTransition ||
+      document.documentElement.dataset.theme === theme) {
+    return _setTheme(theme,silent);
+  }
+  document.startViewTransition(() => _setTheme(theme,silent));
+};
+
 function loadTheme() {
   let theme = "dark";
 
@@ -1158,11 +1249,16 @@ function showPage(id,button) {
   const page = document.getElementById(id);
   if (!page) return;
 
+  const cameFromDetail = currentPage === "detail" && id !== "detail";
   currentPage = id;
 
   document.querySelectorAll(".page").forEach(p => {
     p.classList.remove("active","enter");
   });
+
+  page.classList.remove("from-right","from-left");
+  if (id === "detail") page.classList.add("from-right");
+  else if (cameFromDetail) page.classList.add("from-left");
 
   page.classList.add("active","enter");
   setTimeout(() => page.classList.remove("enter"),900);
@@ -1289,6 +1385,15 @@ function openProduct(id,source) {
 
   renderDetail();
   showPage("detail");
+
+  /* Каскадное появление блоков товара */
+  const dc = document.getElementById("detailContent");
+  [...dc.children].forEach((el,i) => {
+    el.style.animation = `rise .6s var(--ease) ${i * 50}ms backwards`;
+  });
+  setTimeout(() => {
+    [...dc.children].forEach(el => el.style.animation = "");
+  },1200);
 }
 
 function renderDetail() {
@@ -1356,6 +1461,33 @@ function selectSize(size) {
   haptic();
 }
 
+/* Товар «летит» в корзину */
+function flyToCart() {
+  if (REDUCED || !currentProduct) return;
+
+  const btn = document.querySelector("#detailContent .action-btn");
+  const dst = document.querySelector('nav button[data-page="cart"] b');
+  if (!btn || !dst) return;
+
+  const a = btn.getBoundingClientRect();
+  const b = dst.getBoundingClientRect();
+  const sx = a.left + a.width / 2 - 32;
+  const sy = a.top + a.height / 2 - 32;
+  const dx = b.left + b.width / 2 - 32;
+  const dy = b.top + b.height / 2 - 32;
+
+  const el = document.createElement("div");
+  el.textContent = currentProduct.mark;
+  el.style.cssText = "position:fixed;left:0;top:0;z-index:200;pointer-events:none;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;background:var(--button-bg);color:var(--button-text)";
+  document.body.appendChild(el);
+
+  el.animate([
+    {transform:`translate(${sx}px,${sy}px) scale(1)`},
+    {transform:`translate(${(sx + dx) / 2}px,${Math.min(sy,dy) - 60}px) scale(.8)`,offset:.45},
+    {transform:`translate(${dx}px,${dy}px) scale(.2)`,opacity:.3}
+  ],{duration:650,easing:"cubic-bezier(.5,0,.7,.4)"}).onfinish = () => el.remove();
+}
+
 function addToCart(id) {
   const p = getProduct(id);
   if (!p) return;
@@ -1398,6 +1530,7 @@ function addToCart(id) {
     icon.classList.add("bump");
   }
 
+  flyToCart();
   hapticSuccess();
 }
 
@@ -1498,14 +1631,35 @@ function changeQuantity(index,delta) {
 
   saveData();
   renderCart();
+
+  if (!REDUCED) {
+    document.querySelectorAll("#cartList .quantity span")[index]
+      ?.animate(
+        [{transform:"scale(1.5)",opacity:.4},{transform:"none",opacity:1}],
+        {duration:250}
+      );
+  }
+
   haptic();
 }
 
 function removeCartItem(index) {
-  cart.splice(index,1);
-  saveData();
-  renderCart();
-  haptic();
+  const el = document.querySelectorAll("#cartList .list-item")[index];
+
+  const done = () => {
+    cart.splice(index,1);
+    saveData();
+    renderCart();
+    haptic();
+  };
+
+  if (!el || REDUCED) return done();
+
+  el.style.pointerEvents = "none";
+  el.animate(
+    [{opacity:1,transform:"none"},{opacity:0,transform:"translateX(60px)"}],
+    {duration:280,easing:"ease-in",fill:"forwards"}
+  ).onfinish = done;
 }
 
 function saveData() {
