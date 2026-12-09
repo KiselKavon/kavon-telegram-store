@@ -95,7 +95,9 @@ header {
   display:flex;
   justify-content:space-between;
   align-items:center;
-  background:var(--bg);
+  background:var(--nav-bg);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
   transition:background .3s,border-color .3s;
 }
@@ -144,7 +146,6 @@ header {
   -webkit-user-drag:none;
 }
 
-html[data-theme="light"] header {background:#fff}
 html[data-theme="light"] .logo-fallback {color:#111}
 
 main {padding:0 20px 20px}
@@ -825,6 +826,121 @@ nav button:focus-visible,
   animation:ring .5s ease-out forwards;
 }
 
+
+/* ===== Оформление v1.2 ===== */
+.hero {position:relative;isolation:isolate}
+.hero::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:radial-gradient(60% 50% at 50% 38%,rgba(128,128,128,.16),transparent 72%);
+  pointer-events:none;
+}
+
+.chips {
+  display:flex;
+  gap:8px;
+  margin:0 -20px 18px;
+  padding:0 20px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.chips::-webkit-scrollbar {display:none}
+.chip {
+  flex:0 0 auto;
+  padding:10px 18px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:none;
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:.12em;
+  font-weight:700;
+}
+.chip.active {
+  background:var(--button-bg);
+  color:var(--button-text);
+  border-color:var(--button-bg);
+}
+
+.product-visual {
+  position:relative;
+  background:radial-gradient(120% 90% at 25% 10%,var(--visual),var(--panel));
+}
+.product-visual::after {
+  content:attr(data-n);
+  position:absolute;
+  left:12px;
+  bottom:10px;
+  font-size:9px;
+  letter-spacing:.2em;
+  color:var(--muted);
+  opacity:.6;
+}
+.detail-visual {
+  background:radial-gradient(110% 90% at 25% 10%,var(--visual),var(--panel));
+}
+
+.remove-btn {padding:8px 0}
+
+.badge {
+  position:absolute;
+  top:-5px;
+  left:calc(50% + 6px);
+  min-width:16px;
+  height:16px;
+  padding:0 4px;
+  border-radius:8px;
+  background:var(--text);
+  color:var(--bg);
+  font-family:inherit;
+  font-size:9px;
+  font-weight:700;
+  font-style:normal;
+  line-height:16px;
+  text-align:center;
+  pointer-events:none;
+}
+.badge[hidden] {display:none}
+.badge.pop {animation:pop .4s var(--ease)}
+
+.total {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:12px;
+  margin-bottom:12px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--line);
+}
+.total span {font-size:11px;color:var(--muted);letter-spacing:.1em}
+.total strong {font-size:15px}
+
+#storeToast.has-action {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  text-align:left;
+}
+.toast-action {
+  background:none;
+  border:0;
+  color:inherit;
+  font:inherit;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-decoration:underline;
+  padding:6px 4px;
+}
+
+@keyframes shake {
+  20%,60% {transform:translateX(-6px)}
+  40%,80% {transform:translateX(6px)}
+}
+.sizes.shake {animation:shake .45s}
+
 @media(hover:hover) {
   .product:hover {transform:translateY(-3px)}
 }
@@ -950,6 +1066,11 @@ nav button:focus-visible,
 <section id="catalog" class="page">
   <h2>КАТАЛОГ</h2>
   <p class="section-note">FIRST COLLECTION · SUMMER 2027</p>
+  <div class="chips" role="group" aria-label="Фильтр каталога">
+    <button class="chip active" data-f="all" aria-pressed="true" onclick="setFilter('all')">ВСЕ</button>
+    <button class="chip" data-f="wear" aria-pressed="false" onclick="setFilter('wear')">ОДЕЖДА</button>
+    <button class="chip" data-f="acc" aria-pressed="false" onclick="setFilter('acc')">АКСЕССУАРЫ</button>
+  </div>
   <div class="products" id="productGrid"></div>
   <p class="coming-note">Все модели представлены для предварительного ознакомления. Цены ориентировочные.</p>
 </section>
@@ -1012,7 +1133,7 @@ nav button:focus-visible,
 
       <div class="settings-row" style="margin-top:12px">
         <strong>Версия приложения</strong>
-        <span>1.1</span>
+        <span>1.2</span>
       </div>
 
       <div class="settings-row">
@@ -1041,10 +1162,10 @@ nav button:focus-visible,
     <b>▦</b>Каталог
   </button>
   <button data-page="favorites" onclick="showPage('favorites',this)">
-    <b>♡</b>Избранное
+    <b>♡</b><i class="badge" id="favBadge" hidden></i>Избранное
   </button>
   <button data-page="cart" onclick="showPage('cart',this)">
-    <b>♧</b>Корзина
+    <b>♧</b><i class="badge" id="cartBadge" hidden></i>Корзина
   </button>
   <button data-page="profile" onclick="showPage('profile',this)">
     <b>♙</b>Профиль
@@ -1065,6 +1186,7 @@ if (tg) {
 document.addEventListener("touchstart",function(){},{passive:true});
 
 const MAX_QTY = 9;
+const GROUPS = {tee:"wear",hoodie:"wear",shorts:"wear",socks:"acc",bag:"acc"};
 
 const products = [
   {
@@ -1147,6 +1269,7 @@ let currentPage = "home";
 let previousPage = "catalog";
 let savedScroll = 0;
 let popKey = null;
+let catalogFilter = "all";
 
 function haptic() {
   try {tg?.HapticFeedback?.selectionChanged()} catch(e) {}
@@ -1298,7 +1421,11 @@ function backFromDetail() {
 function renderProducts() {
   const grid = document.getElementById("productGrid");
 
-  grid.innerHTML = products.map((p,i) => {
+  const list = products.filter(p =>
+    catalogFilter === "all" || GROUPS[p.id] === catalogFilter
+  );
+
+  grid.innerHTML = list.map((p,i) => {
     const fav = favorites.includes(p.id);
 
     return `
@@ -1309,7 +1436,7 @@ function renderProducts() {
           onclick="toggleFavorite('${p.id}',event)">${fav ? "♥" : "♡"}</button>
 
         <button class="product-open" onclick="openProduct('${p.id}','catalog')">
-          <div class="product-visual">
+          <div class="product-visual" data-n="0${products.indexOf(p) + 1}">
             <div class="visual-mark">${p.mark}</div>
           </div>
           <div class="product-info">
@@ -1350,7 +1477,8 @@ function renderFavorites() {
 
   if (!items.length) {
     container.innerHTML =
-      '<p class="empty">Здесь пока нет избранных товаров. Добавь понравившиеся модели из каталога.</p>';
+      '<p class="empty">Здесь пока нет избранных товаров. Добавь понравившиеся модели из каталога.</p>' +
+      '<button class="secondary-btn" style="margin-top:14px" onclick="showPage(\'catalog\')">ПЕРЕЙТИ В КАТАЛОГ</button>';
     return;
   }
 
@@ -1370,6 +1498,23 @@ function renderFavorites() {
         </button>
       </div>
     `).join("") + '</div>';
+}
+
+function setFilter(f) {
+  catalogFilter = f;
+
+  document.querySelectorAll(".chip").forEach(c => {
+    const on = c.dataset.f === f;
+    c.classList.toggle("active",on);
+    c.setAttribute("aria-pressed",on);
+  });
+
+  renderProducts();
+
+  const page = document.getElementById("catalog");
+  page.classList.add("enter");
+  setTimeout(() => page.classList.remove("enter"),900);
+  haptic();
 }
 
 function openProduct(id,source) {
@@ -1494,6 +1639,16 @@ function addToCart(id) {
 
   if (!selectedSize) {
     showMessage("Сначала выбери размер.");
+
+    const box = document.querySelector("#detailContent .sizes");
+    if (box) {
+      box.scrollIntoView({block:"center",behavior:REDUCED ? "auto" : "smooth"});
+      box.classList.remove("shake");
+      void box.offsetWidth;
+      box.classList.add("shake");
+      setTimeout(() => box.classList.remove("shake"),500);
+    }
+
     return;
   }
 
@@ -1534,7 +1689,7 @@ function addToCart(id) {
   hapticSuccess();
 }
 
-function showMessage(message) {
+function showMessage(message,action) {
   const old = document.getElementById("storeToast");
   if (old) old.remove();
 
@@ -1542,10 +1697,21 @@ function showMessage(message) {
   toast.id = "storeToast";
   toast.setAttribute("role","status");
   toast.textContent = message;
+
+  if (action) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "toast-action";
+    b.textContent = action.label;
+    b.onclick = () => {action.run();toast.remove()};
+    toast.appendChild(b);
+    toast.classList.add("has-action");
+  }
   document.body.appendChild(toast);
 
-  setTimeout(() => toast.classList.add("out"),2000);
-  setTimeout(() => toast.remove(),2250);
+  const ms = action ? 3800 : 2000;
+  setTimeout(() => toast.classList.add("out"),ms);
+  setTimeout(() => toast.remove(),ms + 250);
 }
 
 function renderCart() {
@@ -1560,6 +1726,9 @@ function renderCart() {
       <p class="empty">
         Корзина пока пуста. Открой каталог и добавь понравившиеся модели.
       </p>
+      <button class="secondary-btn" style="margin-top:14px" onclick="showPage('catalog')">
+        ПЕРЕЙТИ В КАТАЛОГ
+      </button>
       <div class="notice">
         Корзина пока работает как список выбранных товаров.
         Заказать или оплатить товары сейчас нельзя.
@@ -1567,6 +1736,17 @@ function renderCart() {
     `;
     return;
   }
+
+  let lo = 0, hi = 0, count = 0;
+  cart.forEach(item => {
+    const m = getProduct(item.id).price.replace(/\s/g,"").match(/(\d+)–(\d+)/);
+    if (m) {
+      lo += +m[1] * item.quantity;
+      hi += +m[2] * item.quantity;
+    }
+    count += item.quantity;
+  });
+  const fmt = n => n.toLocaleString("ru-RU");
 
   container.innerHTML = `
     <div class="cart-list">
@@ -1601,7 +1781,6 @@ function renderCart() {
                 Удалить
               </button>
 
-              <div class="remove-btn">Нажми, чтобы открыть товар →</div>
             </div>
           </div>
         `;
@@ -1609,6 +1788,10 @@ function renderCart() {
     </div>
 
     <div class="cart-summary" style="--i:${cart.length}">
+      <div class="total">
+        <span>ОРИЕНТИРОВОЧНО · ${count} шт.</span>
+        <strong>${fmt(lo)}–${fmt(hi)} ₽</strong>
+      </div>
       <strong>ПРЕДВАРИТЕЛЬНЫЙ СПИСОК</strong>
       <p>
         Здесь собраны выбранные модели KAVON.
@@ -1647,10 +1830,22 @@ function removeCartItem(index) {
   const el = document.querySelectorAll("#cartList .list-item")[index];
 
   const done = () => {
-    cart.splice(index,1);
+    const removed = cart.splice(index,1)[0];
     saveData();
     renderCart();
     haptic();
+
+    if (removed) {
+      showMessage("Товар удалён.",{
+        label:"ВЕРНУТЬ",
+        run:() => {
+          cart.splice(Math.min(index,cart.length),0,removed);
+          saveData();
+          renderCart();
+          haptic();
+        }
+      });
+    }
   };
 
   if (!el || REDUCED) return done();
@@ -1667,6 +1862,34 @@ function saveData() {
     localStorage.setItem("kavon_favorites",JSON.stringify(favorites));
     localStorage.setItem("kavon_cart",JSON.stringify(cart));
   } catch(e) {}
+
+  updateBadges();
+}
+
+const badgeState = {};
+
+function updateBadges() {
+  const vals = {
+    favBadge:favorites.length,
+    cartBadge:cart.reduce((sum,item) => sum + (item.quantity || 0),0)
+  };
+
+  Object.keys(vals).forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    const n = vals[id];
+    el.hidden = n === 0;
+    el.textContent = n;
+
+    if (badgeState[id] !== undefined && badgeState[id] !== n && n > 0 && !REDUCED) {
+      el.classList.remove("pop");
+      void el.offsetWidth;
+      el.classList.add("pop");
+    }
+
+    badgeState[id] = n;
+  });
 }
 
 function updateProfile() {
@@ -1749,6 +1972,7 @@ loadTheme();
 renderProducts();
 renderFavorites();
 renderCart();
+updateBadges();
 updateProfile();
 </script>
 </body>
