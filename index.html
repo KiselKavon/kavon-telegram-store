@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -20,13 +21,13 @@ try {
 <style>
 :root {
   --bg:#000;
-  --text:#f5f5f5;
-  --muted:#858585;
+  --text:#e5e5e5;
+  --muted:#e5e5e5;
   --line:#222;
   --panel:#0b0b0b;
   --visual:#151515;
   --nav-bg:rgba(0,0,0,.94);
-  --button-bg:#f5f5f5;
+  --button-bg:#e5e5e5;
   --button-text:#000;
   --nav-h:64px;
   --ease:cubic-bezier(.2,.8,.2,1);
@@ -38,7 +39,7 @@ try {
 html[data-theme="light"] {
   --bg:#fff;
   --text:#111;
-  --muted:#777;
+  --muted:#111;
   --line:#e5e5e5;
   --panel:#fff;
   --visual:#f5f5f5;
@@ -126,7 +127,7 @@ header {
   font-size:12px;
   letter-spacing:.32em;
   margin-right:-.32em;
-  color:var(--muted);
+  color:var(--text);
   font-weight:600;
 }
 
@@ -228,7 +229,7 @@ main {padding:0 20px 20px}
   flex-direction:column;
   gap:8px;
   font-size:12px;
-  color:var(--muted);
+  color:var(--text);
   letter-spacing:.13em;
 }
 
@@ -245,17 +246,17 @@ main {padding:0 20px 20px}
 
 .home-info {padding:30px 0 8px}
 .home-info h2 {margin:0 0 13px;font-size:15px;letter-spacing:.2em}
-.home-info p {margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+.home-info p {margin:0;color:var(--text);font-size:13px;line-height:1.8}
 .home-drop {padding:28px 0;border-bottom:1px solid var(--line)}
-.drop-label {color:var(--muted);font-size:10px;letter-spacing:.2em;margin-bottom:12px}
+.drop-label {color:var(--text);font-size:10px;letter-spacing:.2em;margin-bottom:12px}
 .drop-title {font-size:17px;font-weight:700;letter-spacing:.08em;line-height:1.5}
-.home-description {color:var(--muted);font-size:13px;line-height:1.8;margin:12px 0 0}
+.home-description {color:var(--text);font-size:13px;line-height:1.8;margin:12px 0 0}
 
 h2 {margin:0 0 20px;font-size:21px;letter-spacing:.06em}
-.section-note {margin:-10px 0 20px;color:var(--muted);font-size:12px;line-height:1.5}
+.section-note {margin:-10px 0 20px;color:var(--text);font-size:12px;line-height:1.5}
 
 .empty {
-  color:var(--muted);
+  color:var(--text);
   line-height:1.7;
   font-size:13px;
   padding:26px 20px;
@@ -312,7 +313,7 @@ h2 {margin:0 0 20px;font-size:21px;letter-spacing:.06em}
   font-size:clamp(25px,8vw,42px);
   font-weight:900;
   letter-spacing:-.08em;
-  color:var(--muted);
+  color:var(--text);
   text-align:center;
   opacity:.5;
   transition:transform .5s var(--ease),opacity .3s;
@@ -324,9 +325,9 @@ h2 {margin:0 0 20px;font-size:21px;letter-spacing:.06em}
 }
 
 .product-info {padding:13px 12px 14px}
-.product-name {display:block;font-size:12px;line-height:1.4;letter-spacing:.07em;font-weight:700}
+.product-name {display:block;font-size:12px;line-height:1.4;letter-spacing:.07em;font-weight:700;color:var(--text)}
 .product-price {display:block;margin-top:8px;font-size:12px;color:var(--text);font-variant-numeric:tabular-nums}
-.product-status {display:block;margin-top:6px;font-size:10px;color:var(--muted);letter-spacing:.08em}
+.product-status {display:block;margin-top:6px;font-size:10px;color:var(--text);letter-spacing:.08em}
 
 .heart {
   position:absolute;
@@ -349,7 +350,7 @@ h2 {margin:0 0 20px;font-size:21px;letter-spacing:.06em}
 .detail-back {
   background:none;
   border:0;
-  color:var(--muted);
+  color:var(--text);
   padding:6px 0 20px;
   font-size:12px;
   letter-spacing:.05em;
@@ -368,15 +369,15 @@ h2 {margin:0 0 20px;font-size:21px;letter-spacing:.06em}
 }
 
 .detail-visual .visual-mark {font-size:75px}
-.detail-title {font-size:22px;font-weight:800;letter-spacing:.06em;margin:0 0 12px;text-wrap:balance}
+.detail-title {font-size:22px;font-weight:800;letter-spacing:.06em;margin:0 0 12px;text-wrap:balance;color:var(--text)}
 .detail-price {font-size:17px;font-weight:700;margin:0 0 14px;font-variant-numeric:tabular-nums}
-.estimate {display:block;font-size:10px;color:var(--muted);font-weight:400;margin-top:5px;letter-spacing:.08em}
-.detail-description {color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 25px}
-.detail-label {font-size:11px;color:var(--muted);letter-spacing:.12em;margin-bottom:12px;display:block}
+.estimate {display:block;font-size:10px;color:var(--text);font-weight:400;margin-top:5px;letter-spacing:.08em}
+.detail-description {color:var(--text);font-size:13px;line-height:1.7;margin:0 0 25px}
+.detail-label {font-size:11px;color:var(--text);letter-spacing:.12em;margin-bottom:12px;display:block}
 .specs {border-top:1px solid var(--line);margin:20px 0 25px}
 .spec-row {display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}
-.spec-row span:first-child {color:var(--muted)}
-.spec-row span:last-child {text-align:right}
+.spec-row span:first-child {color:var(--text)}
+.spec-row span:last-child {text-align:right;color:var(--text)}
 
 .sizes {
   display:flex;
@@ -431,13 +432,13 @@ h2 {margin:0 0 20px;font-size:21px;letter-spacing:.06em}
   border:1px solid var(--line);
 }
 
-.coming-note {margin-top:15px;font-size:11px;color:var(--muted);line-height:1.7}
+.coming-note {margin-top:15px;font-size:11px;color:var(--text);line-height:1.7}
 
 .notice {
   padding:13px 14px;
   border:1px solid var(--line);
   background:var(--panel);
-  color:var(--muted);
+  color:var(--text);
   border-radius:10px;
   font-size:11px;
   line-height:1.6;
@@ -474,14 +475,14 @@ h2 {margin:0 0 20px;font-size:21px;letter-spacing:.06em}
   display:flex;
   align-items:center;
   justify-content:center;
-  color:var(--muted);
+  color:var(--text);
   font-size:21px;
   font-weight:900;
 }
 
 .list-info {flex:1;min-width:0}
-.list-info strong {font-size:11px;letter-spacing:.04em}
-.list-info small {display:block;margin-top:6px;color:var(--muted);font-size:11px;line-height:1.5}
+.list-info strong {font-size:11px;letter-spacing:.04em;color:var(--text)}
+.list-info small {display:block;margin-top:6px;color:var(--text);font-size:11px;line-height:1.5}
 
 .list-button {
   background:var(--panel);
@@ -496,7 +497,7 @@ h2 {margin:0 0 20px;font-size:21px;letter-spacing:.06em}
 .remove-btn {
   border:0;
   background:none;
-  color:var(--muted);
+  color:var(--text);
   font-size:10px;
   margin-top:9px;
   padding:4px 0;
@@ -529,7 +530,7 @@ h2 {margin:0 0 20px;font-size:21px;letter-spacing:.06em}
 }
 
 .cart-summary strong {font-size:13px}
-.cart-summary p {color:var(--muted);font-size:11px;line-height:1.6;margin:9px 0 0}
+.cart-summary p {color:var(--text);font-size:11px;line-height:1.6;margin:9px 0 0}
 
 .enter .product,.enter .list-item,.enter .cart-summary {
   animation:rise .5s var(--ease) backwards;
@@ -544,10 +545,10 @@ h2 {margin:0 0 20px;font-size:21px;letter-spacing:.06em}
   transition:background .3s;
 }
 
-.profile-logo {font-size:28px;font-weight:900;letter-spacing:.15em}
-.profile-text {font-size:13px;line-height:1.7;color:var(--muted)}
+.profile-logo {font-size:28px;font-weight:900;letter-spacing:.15em;color:var(--text)}
+.profile-text {font-size:13px;line-height:1.7;color:var(--text)}
 .profile-divider {height:1px;background:var(--line);margin:20px 0}
-.profile-section-title {font-size:11px;letter-spacing:.15em;color:var(--muted);margin:0 0 12px}
+.profile-section-title {font-size:11px;letter-spacing:.15em;color:var(--text);margin:0 0 12px}
 
 .theme-options {
   display:grid;
@@ -605,7 +606,7 @@ h2 {margin:0 0 20px;font-size:21px;letter-spacing:.06em}
 }
 
 .settings-row:last-child {border-bottom:0}
-.settings-row span {color:var(--muted)}
+.settings-row span {color:var(--text)}
 .settings-button {margin-top:18px}
 
 .social-section {
@@ -614,7 +615,7 @@ h2 {margin:0 0 20px;font-size:21px;letter-spacing:.06em}
   margin-top:25px;
 }
 
-.social-title {font-size:11px;letter-spacing:.2em;color:var(--muted);margin-bottom:18px}
+.social-title {font-size:11px;letter-spacing:.2em;color:var(--text);margin-bottom:18px}
 .social-links {display:flex;gap:14px}
 
 .social-link {
@@ -658,7 +659,7 @@ nav button {
   position:relative;
   background:none;
   border:0;
-  color:var(--muted);
+  color:var(--text);
   white-space:nowrap;
   font-size:10px;
   display:flex;
@@ -777,13 +778,12 @@ nav button:focus-visible,
 .detail-visual .visual-mark {animation:float 5s ease-in-out infinite}
 
 .shine {
-  background:linear-gradient(100deg,var(--text) 40%,var(--muted) 50%,var(--text) 60%);
-  background-size:250% 100%;
-  -webkit-background-clip:text;
-  background-clip:text;
-  -webkit-text-fill-color:transparent;
-  color:transparent;
-  animation:shine 6s linear infinite;
+  background:none;
+  -webkit-background-clip:initial;
+  background-clip:initial;
+  -webkit-text-fill-color:var(--text);
+  color:var(--text);
+  animation:none;
 }
 
 .hero.ready .hero-meta span {animation:rise .7s var(--ease) backwards}
@@ -811,7 +811,7 @@ nav button:focus-visible,
   flex-shrink:0;
   font-size:11px;
   letter-spacing:.25em;
-  color:var(--muted);
+  color:var(--text);
 }
 
 .page.active.from-right {animation:slideR .4s var(--ease)}
@@ -825,7 +825,6 @@ nav button:focus-visible,
   border:2px solid #e44;
   animation:ring .5s ease-out forwards;
 }
-
 
 /* ===== Оформление v1.2 ===== */
 .hero {position:relative;isolation:isolate}
@@ -853,7 +852,7 @@ nav button:focus-visible,
   border:1px solid var(--line);
   border-radius:999px;
   background:none;
-  color:var(--muted);
+  color:var(--text);
   font-size:11px;
   letter-spacing:.12em;
   font-weight:700;
@@ -875,7 +874,7 @@ nav button:focus-visible,
   bottom:10px;
   font-size:9px;
   letter-spacing:.2em;
-  color:var(--muted);
+  color:var(--text);
   opacity:.6;
 }
 .detail-visual {
@@ -914,7 +913,7 @@ nav button:focus-visible,
   padding-bottom:12px;
   border-bottom:1px solid var(--line);
 }
-.total span {font-size:11px;color:var(--muted);letter-spacing:.1em}
+.total span {font-size:11px;color:var(--text);letter-spacing:.1em}
 .total strong {font-size:15px}
 
 #storeToast.has-action {
