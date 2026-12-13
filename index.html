@@ -1036,7 +1036,6 @@ nav button:focus-visible,
         </svg>
       </a>
 
-      <!-- INSTAGRAM: активная ссылка на профиль KAVON -->
       <a class="social-link"
          href="https://www.instagram.com/kavonreal/"
          target="_blank"
@@ -1047,7 +1046,6 @@ nav button:focus-visible,
         </svg>
       </a>
 
-      <!-- TELEGRAM: KAVON NEWS -->
       <a class="social-link"
          href="https://t.me/kavonnews"
          target="_blank"
@@ -1341,7 +1339,7 @@ function setTheme(theme,silent) {
   if (!silent) haptic();
 }
 
-/* Плавный переход при смене темы (где поддерживается) */
+/* Плавный переход при смене темы */
 const _setTheme = setTheme;
 setTheme = function(theme,silent) {
   if (silent || REDUCED || !document.startViewTransition ||
@@ -1530,7 +1528,6 @@ function openProduct(id,source) {
   renderDetail();
   showPage("detail");
 
-  /* Каскадное появление блоков товара */
   const dc = document.getElementById("detailContent");
   [...dc.children].forEach((el,i) => {
     el.style.animation = `rise .6s var(--ease) ${i * 50}ms backwards`;
